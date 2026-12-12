@@ -85,3 +85,4 @@ Antes de empezar cualquier tarea, consultar:
 - [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) — evaluación de la base, módulos, protocolo, sincronización y seguridad.
 - [docs/PLAN-FASES.md](docs/PLAN-FASES.md) — secuencia de fases cerradas (backend y frontend) y criterios de "listo".
 - [docs/FASE-0.md](docs/FASE-0.md) — estructura inicial de módulos y paquetes.
+- [.agents/skills/](.agents/skills/) — skills operativas del proyecto (`build-y-tests`, `backend-local-room`, `integracion-android-media3-room`, `poda-upstream`, `frontend-compose-logarhythm`, `verificacion-fase`); leer la skill correspondiente antes de actuar.
