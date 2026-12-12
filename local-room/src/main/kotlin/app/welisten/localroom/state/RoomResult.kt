@@ -12,6 +12,8 @@ object RoomErrorCode {
     const val INVALID_ARGUMENT = "INVALID_ARGUMENT"
     const val QUEUE_ITEM_EXISTS = "QUEUE_ITEM_EXISTS"
     const val EMPTY_QUEUE = "EMPTY_QUEUE"
+    const val END_OF_QUEUE = "END_OF_QUEUE"
+    const val NOTHING_PLAYING = "NOTHING_PLAYING"
 }
 
 /** Structured rejection returned by [HostRoomStateMachine]; state is never mutated on failure. */
