@@ -154,7 +154,7 @@ class ClockSynchronizerTest {
         val start = sync.projectStart(
             startAtHostMs = 10_000L,
             positionMs = 1_500L,
-            localNowMs = 9_000L,
+            localNowMs = 10_000L,
             bluetoothOffsetMs = 100L,
         )
 

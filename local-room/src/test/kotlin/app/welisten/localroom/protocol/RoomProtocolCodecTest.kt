@@ -5,6 +5,7 @@ import app.welisten.localroom.model.QueueItem
 import app.welisten.localroom.model.RoomInfo
 import app.welisten.localroom.model.RoomMember
 import app.welisten.localroom.model.RoomTrackMeta
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.fail
 import org.junit.Test
@@ -136,9 +137,16 @@ class RoomProtocolCodecTest {
 
     @Test
     fun `wire shape uses the type and payload envelope`() {
-        val json = RoomProtocolCodec.encode(PingMessage(seq = 1L, t1 = 2L))
+        val json = JSONObject(RoomProtocolCodec.encode(PingMessage(seq = 1L, t1 = 2L)))
 
-        assertEquals("""{"type":"PING","payload":{"seq":1,"t1":2}}""", json)
+        // org.json no garantiza orden de claves, así que validamos la forma del sobre
+        // sin depender del orden de serialización.
+        assertEquals(2, json.length())
+        assertEquals("PING", json.getString("type"))
+        val payload = json.getJSONObject("payload")
+        assertEquals(2, payload.length())
+        assertEquals(1L, payload.getLong("seq"))
+        assertEquals(2L, payload.getLong("t1"))
     }
 
     @Test
