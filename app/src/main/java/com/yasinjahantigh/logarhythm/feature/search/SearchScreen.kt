@@ -300,11 +300,8 @@ fun SearchScreen(
                         onNavigateToArtist(artistName)
                     },
                     onClearQuery = viewModel::clearQuery,
-                    onSearchOnline = { term ->
-                        viewModel.saveRecentQuery(term)
-                        focusManager.clearFocus()
-                        onNavigateToDownloadSearch(term)
-                    },
+                    // Online downloader removed in Fase 1.
+                    onSearchOnline = null,
                     onTrackMenuClick = { track ->
                         selectedTrackForMenu = track
                     },

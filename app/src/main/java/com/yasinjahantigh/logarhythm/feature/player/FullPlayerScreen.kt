@@ -502,10 +502,6 @@ private fun FullPlayerBody(
             onSelectRemoteDevice = { deviceId ->
                 viewModel.selectRemoteDevice(deviceId)
             },
-            onManageDevices = {
-                showAudioOutputSheet = false
-                onNavigateToSync()
-            },
             onDismiss = { showAudioOutputSheet = false }
         )
     }

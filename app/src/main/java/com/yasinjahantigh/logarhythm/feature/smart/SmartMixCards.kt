@@ -39,7 +39,7 @@ import com.yasinjahantigh.logarhythm.ui.components.ArtworkImage
 fun SmartMixesSection(
     mixes: List<SmartMix>,
     onMixClick: (SmartMix) -> Unit,
-    onMagicPlaylist: () -> Unit,
+    onMagicPlaylist: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
@@ -54,8 +54,10 @@ fun SmartMixesSection(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.testTag("smart_mixes_shelf")
         ) {
-            item(key = "magic_playlist") {
-                MagicPlaylistCard(onClick = onMagicPlaylist)
+            if (onMagicPlaylist != null) {
+                item(key = "magic_playlist") {
+                    MagicPlaylistCard(onClick = onMagicPlaylist)
+                }
             }
             items(mixes, key = { it.type.raw }) { mix ->
                 SmartMixCard(mix = mix, onClick = { onMixClick(mix) })

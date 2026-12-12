@@ -58,9 +58,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.google.mlkit.vision.barcode.common.Barcode
-import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
-import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 import com.yasinjahantigh.logarhythm.R
 import com.yasinjahantigh.logarhythm.data.sync.QrCodeUtils
 import com.yasinjahantigh.logarhythm.domain.sync.SyncJamRole
@@ -151,29 +148,10 @@ fun SyncScreen(
     }
 
     fun launchQrScanner() {
-        runCatching {
-            val options = GmsBarcodeScannerOptions.Builder()
-                .setBarcodeFormats(Barcode.FORMAT_QR_CODE)
-                .enableAutoZoom()
-                .build()
-            val scanner = GmsBarcodeScanning.getClient(context, options)
-            scanner.startScan()
-                .addOnSuccessListener { barcode ->
-                    val raw = barcode.rawValue?.trim()
-                    if (!raw.isNullOrBlank()) {
-                        viewModel.joinWithRawInput(raw)
-                    } else {
-                        Toast.makeText(context, context.getString(R.string.sync_toast_invalid_qr), Toast.LENGTH_SHORT).show()
-                    }
-                }
-                .addOnFailureListener {
-                    Toast.makeText(context, context.getString(R.string.sync_toast_scanner_unavailable), Toast.LENGTH_LONG).show()
-                    showJoinDialog = true
-                }
-        }.onFailure {
-            Toast.makeText(context, context.getString(R.string.sync_toast_scanner_unavailable), Toast.LENGTH_LONG).show()
-            showJoinDialog = true
-        }
+        // GMS code scanner was removed in Fase 1 (no Play Services / no online module
+        // download). Live Jam stays disabled; manual IP+PIN entry is the fallback.
+        Toast.makeText(context, context.getString(R.string.sync_toast_scanner_unavailable), Toast.LENGTH_LONG).show()
+        showJoinDialog = true
     }
 
     val visibleTabs = remember(uiState.prefs.isPaired) {

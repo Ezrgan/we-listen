@@ -617,6 +617,12 @@ fun SettingsScreen(
         SettingsCategory.ABOUT to "v${viewModel.installedVersion} · " + stringResource(R.string.settings_hub_about_sub)
     )
 
+    val visibleCategories = remember {
+        SettingsCategory.entries.filter {
+            it != SettingsCategory.AI_DATA && it != SettingsCategory.ACCOUNT
+        }
+    }
+
     val playbackBottomPadding = LocalPlaybackBottomPadding.current
 
     val renderCategoryContent: @Composable (SettingsCategory) -> Unit = { category ->
@@ -1291,21 +1297,6 @@ fun SettingsScreen(
                             )
                         }
                     }
-                    item {
-                        SettingsGroup(title = stringResource(R.string.sync_screen_title)) {
-                            SettingsActionItem(
-                                title = stringResource(R.string.sync_screen_title),
-                                subtitle = if (syncPrefs.isPaired) {
-                                    stringResource(R.string.sync_settings_connected_sub, syncPeerCount)
-                                } else {
-                                    stringResource(R.string.sync_settings_unpaired_sub)
-                                },
-                                icon = Icons.Filled.Sync,
-                                onClick = onNavigateToSync,
-                                testTag = "settings_sync_data_item"
-                            )
-                        }
-                    }
                 }
 
                 SettingsCategory.AI_DATA -> {
@@ -1415,51 +1406,6 @@ fun SettingsScreen(
                                 icon = Icons.Filled.Info,
                                 testTag = "settings_version_item"
                             )
-                            val updateSubtitle = if (!viewModel.isSelfUpdateEnabled) {
-                                stringResource(R.string.settings_check_update_myket_desc)
-                            } else {
-                                when (val state = updateState) {
-                                    UpdateState.Checking -> stringResource(R.string.update_checking)
-                                    is UpdateState.Available ->
-                                        stringResource(R.string.update_available_short, state.release.versionName)
-                                    is UpdateState.Downloading -> if (state.fraction >= 0f) {
-                                        stringResource(R.string.update_downloading_percent, (state.fraction * 100).toInt())
-                                    } else {
-                                        stringResource(R.string.update_downloading_wait)
-                                    }
-                                    is UpdateState.Failed -> stringResource(R.string.update_failed_title)
-                                    UpdateState.Hidden -> latestRelease?.let {
-                                        val count = maxOf(it.downloads, totalDeviceInstalls ?: 0L)
-                                        stringResource(
-                                            R.string.update_latest_short,
-                                            it.versionName,
-                                            formatCount(count.toInt())
-                                        )
-                                    } ?: stringResource(R.string.settings_check_update_desc)
-                                }
-                            }
-                            SettingsActionItem(
-                                title = if (viewModel.isSelfUpdateEnabled) {
-                                    stringResource(R.string.settings_check_update_title)
-                                } else {
-                                    stringResource(R.string.settings_check_update_myket_title)
-                                },
-                                subtitle = updateSubtitle,
-                                icon = Icons.Filled.SystemUpdate,
-                                onClick = viewModel::checkForUpdates,
-                                testTag = "settings_check_update_item"
-                            )
-                            if (viewModel.isSelfUpdateEnabled) {
-                                SettingsSwitchItem(
-                                    title = stringResource(R.string.settings_auto_update_title),
-                                    subtitle = stringResource(R.string.settings_auto_update_desc),
-                                    icon = Icons.Filled.SystemUpdate,
-                                    checked = autoCheckEnabled,
-                                    onCheckedChange = viewModel::setAutoCheckEnabled,
-                                    rowTag = "settings_auto_update_item",
-                                    switchTag = "settings_auto_update_switch"
-                                )
-                            }
                             SettingsActionItem(
                                 title = stringResource(R.string.settings_licenses_title),
                                 subtitle = stringResource(R.string.settings_licenses_desc),
@@ -1579,16 +1525,12 @@ fun SettingsScreen(
                                 onEqualizer = onNavigateToEqualizer,
                                 onStats = onNavigateToStats,
                                 onTagFixer = onNavigateToLibraryTools,
-                                onDownload = onNavigateToDownload,
-                                onSync = onNavigateToSync,
-                                syncConnected = syncPrefs.isPaired,
-                                syncPeerCount = syncPeerCount,
                                 onGuide = { showFeatureGuide = true }
                             )
                             Spacer(modifier = Modifier.height(14.dp))
                         }
-                        items(SettingsCategory.entries.size) { idx ->
-                            val cat = SettingsCategory.entries[idx]
+                        items(visibleCategories.size) { idx ->
+                            val cat = visibleCategories[idx]
                             SettingsCategoryRowCard(
                                 category = cat,
                                 subtitle = categorySubtitles[cat].orEmpty(),
@@ -1663,17 +1605,13 @@ fun SettingsScreen(
                                     onEqualizer = onNavigateToEqualizer,
                                     onStats = onNavigateToStats,
                                     onTagFixer = onNavigateToLibraryTools,
-                                    onDownload = onNavigateToDownload,
-                                    onSync = onNavigateToSync,
-                                    syncConnected = syncPrefs.isPaired,
-                                    syncPeerCount = syncPeerCount,
                                     onGuide = { showFeatureGuide = true },
                                     modifier = Modifier.staggeredEntrance(1)
                                 )
                                 Spacer(modifier = Modifier.height(16.dp))
                             }
-                            items(SettingsCategory.entries.size) { idx ->
-                                val cat = SettingsCategory.entries[idx]
+                            items(visibleCategories.size) { idx ->
+                                val cat = visibleCategories[idx]
                                 SettingsCategoryRowCard(
                                     category = cat,
                                     subtitle = categorySubtitles[cat].orEmpty(),
@@ -1726,10 +1664,7 @@ private fun SettingsQuickShortcutsGrid(
     onEqualizer: () -> Unit,
     onStats: () -> Unit,
     onTagFixer: () -> Unit,
-    onDownload: () -> Unit,
-    onSync: () -> Unit,
-    syncConnected: Boolean,
-    syncPeerCount: Int,
+    onDownload: (() -> Unit)? = null,
     onGuide: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -1769,67 +1704,13 @@ private fun SettingsQuickShortcutsGrid(
                 modifier = Modifier.weight(1f),
                 testTag = "settings_stats_item"
             )
-            SettingsShortcutTile(
-                title = stringResource(R.string.settings_download_title),
-                icon = Icons.Filled.CloudDownload,
-                onClick = onDownload,
-                modifier = Modifier.weight(1f),
-                testTag = "settings_download_item"
-            )
-        }
-        val syncInteraction = remember { MutableInteractionSource() }
-        Surface(
-            onClick = onSync,
-            interactionSource = syncInteraction,
-            shape = RoundedCornerShape(18.dp),
-            color = if (syncConnected) {
-                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
-            } else {
-                MaterialTheme.colorScheme.surfaceContainerHigh
-            },
-            border = BorderStroke(
-                0.8.dp,
-                if (syncConnected) {
-                    MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
-                } else {
-                    MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
-                }
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .bounceOnPress(syncInteraction)
-                .testTag("settings_sync_shortcut_item")
-        ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                SettingsIconTile(Icons.Filled.Sync)
-                Spacer(modifier = Modifier.width(12.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.sync_screen_title),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        text = if (syncConnected) {
-                            stringResource(R.string.sync_settings_connected_sub, syncPeerCount)
-                        } else {
-                            stringResource(R.string.sync_settings_unpaired_sub)
-                        },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+            if (onDownload != null) {
+                SettingsShortcutTile(
+                    title = stringResource(R.string.settings_download_title),
+                    icon = Icons.Filled.CloudDownload,
+                    onClick = onDownload,
+                    modifier = Modifier.weight(1f),
+                    testTag = "settings_download_item"
                 )
             }
         }

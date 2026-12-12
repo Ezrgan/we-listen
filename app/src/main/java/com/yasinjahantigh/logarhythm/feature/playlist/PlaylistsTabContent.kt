@@ -60,7 +60,6 @@ fun PlaylistsTabContent(
     val playlistArtworks by viewModel.playlistArtworks.collectAsStateWithLifecycle()
 
     var showCreateDialog by remember { mutableStateOf(false) }
-    var showMagicPlaylist by remember { mutableStateOf(false) }
     var playlistToRename by remember { mutableStateOf<Playlist?>(null) }
     var playlistToDelete by remember { mutableStateOf<Playlist?>(null) }
     var showSearch by remember { mutableStateOf(false) }
@@ -83,16 +82,6 @@ fun PlaylistsTabContent(
     }
     val regularPlaylists = remember(filteredPlaylists, favoriteIds) {
         filteredPlaylists.filter { !it.isBuiltIn && it.id !in favoriteIds }
-    }
-
-    if (showMagicPlaylist) {
-        MagicPlaylistSheet(
-            onDismiss = { showMagicPlaylist = false },
-            onOpenSettings = {
-                showMagicPlaylist = false
-                onOpenAiSettings()
-            }
-        )
     }
 
     if (showCreateDialog) {
@@ -138,7 +127,6 @@ fun PlaylistsTabContent(
             SmartMixesSection(
                 mixes = smartMixes,
                 onMixClick = { onSmartMixClick(it.type) },
-                onMagicPlaylist = { showMagicPlaylist = true },
                 modifier = Modifier.padding(bottom = 12.dp)
             )
         }
