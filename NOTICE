@@ -1,9 +1,18 @@
+We Listen!
+Copyright 2026 We Listen! contributors
+
+We Listen! is a derivative work of LogaRhythm v3.0.0:
 LogaRhythm
 Copyright 2026 Yasin Jahan Tigh
+https://github.com/Yasinjahantigh/LogaRhythm-Android
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free Software
 Foundation, either version 3 of the License, or (at your option) any later
 version.
+
+We Listen! is distributed under the GNU General Public License v3.0 (GPL-3.0),
+the same license as the upstream LogaRhythm project. The upstream copyright
+notice above is kept intact.
 
 See LICENSE and THIRD_PARTY_NOTICES for full license and attribution details.

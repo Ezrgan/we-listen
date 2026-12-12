@@ -1,39 +1,34 @@
-Third-party components bundled in LogaRhythm release builds
-===========================================================
+Third-party components bundled in We Listen!
+==============================================
 
-LogaRhythm is licensed under the GNU General Public License v3.0 (GPL-3.0, see LICENSE).
-Earlier project revisions under the Apache License 2.0 are compatible with and
-redistributed under GPL-3.0 for the combined application distribution.
-Source code is published at:
+We Listen! is a fork of LogaRhythm and is licensed under the GNU General Public
+License v3.0 (GPL-3.0, see LICENSE). Earlier LogaRhythm revisions under the
+Apache License 2.0 are compatible with and redistributed under GPL-3.0 for the
+combined application distribution.
+
+Upstream project:
+  LogaRhythm — Copyright 2026 Yasin Jahan Tigh
   https://github.com/Yasinjahantigh/LogaRhythm-Android
 
-1. youtubedl-android (library module)
-   Project: https://github.com/junkfood02/youtubedl-android
-   Upstream: https://github.com/yausername/youtubedl-android
-   License: GNU General Public License v3.0 (GPL-3.0)
+Fase 1 removed the embedded youtubedl-android/yt-dlp/Python/FFmpeg payload and
+the Google Play Services code scanner from the Android build. Neither component
+is bundled or downloaded by We Listen! anymore.
 
-2. yt-dlp
-   Project: https://github.com/yt-dlp/yt-dlp
-   License: Unlicense (public domain) for yt-dlp itself.
-
-3. Python runtime & FFmpeg payload bundled by youtubedl-android
-   Project: https://www.python.org / https://ffmpeg.org
-   License: PSF License (Python) and LGPL/GPL (FFmpeg components as built by upstream).
-
-4. AndroidX, Jetpack Compose, Media3, Room, WorkManager, Glance, Hilt, ExifInterface
+1. AndroidX, Jetpack Compose, Media3, Room, WorkManager, Glance, Hilt, ExifInterface
    Project: https://developer.android.com/jetpack
    License: Apache License 2.0
 
-5. OkHttp, Coil, Kotlinx Coroutines
+2. OkHttp, Coil, Kotlinx Coroutines
    License: Apache License 2.0
 
-6. Bundled Typography (SIL Open Font License 1.1 — see app/src/main/assets/OFL.txt)
+3. ZXing Core (offline QR support, no Google Play Services)
+   Project: https://github.com/zxing/zxing
+   License: Apache License 2.0
+
+4. Bundled Typography (SIL Open Font License 1.1 — see app/src/main/assets/OFL.txt)
    - Vazirmatn (https://github.com/rastikerdar/vazirmatn)
    - Plus Jakarta Sans, Space Grotesk, Playfair Display, JetBrains Mono
    - Lalezar, Noto Kufi Arabic, Noto Naskh Arabic (Google Fonts)
 
 The full GPL-3.0 text is available at https://www.gnu.org/licenses/gpl-3.0.txt
 and bundled inside the application package under assets/licenses/.
-
-Music downloads are intended solely for content you have the right to download.
-Please respect source site terms of service and applicable copyright laws.

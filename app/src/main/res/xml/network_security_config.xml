@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  We Listen! sala local: en Android no es posible expresar rangos CIDR en
+  <domain-config>, así que el cleartext se habilita aquí y la validación
+  estricta de destinos (solo RFC1918 + 127.0.0.1) se aplica en código en
+  :local-room (Fase 3). Ninguna petición fuera de la LAN privada debe
+  construirse con http:// o ws://.
+-->
 <network-security-config>
-    <base-config cleartextTrafficPermitted="false">
+    <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
             <certificates src="system" />
         </trust-anchors>

@@ -72,14 +72,15 @@ val distributionChannel = (findProperty("distributionChannel") as? String)
   ?.lowercase()
   ?.takeIf { it in setOf("github", "myket") }
   ?: "github"
-val selfUpdateEnabled = distributionChannel != "myket"
-val enableDownloader = (findProperty("enableDownloader") as? String)?.trim()?.toBooleanStrictOrNull() ?: true
-val enableYoutubeDownloader = (findProperty("enableYoutubeDownloader") as? String)?.trim()?.toBooleanStrictOrNull() ?: true
+// We Listen! is 100% local: no auto-updater, no telemetry and no online downloader.
+val selfUpdateEnabled = false
+val enableDownloader = (findProperty("enableDownloader") as? String)?.trim()?.toBooleanStrictOrNull() ?: false
+val enableYoutubeDownloader = (findProperty("enableYoutubeDownloader") as? String)?.trim()?.toBooleanStrictOrNull() ?: false
 
-// Anonymous telemetry & release radar endpoint; defaults to production worker if not overridden.
+// Telemetry endpoint stays empty by default; We Listen! never reports installs or crashes.
 val installEndpoint = System.getenv("INSTALL_ENDPOINT")?.trim()?.takeIf { it.isNotEmpty() }
   ?: (findProperty("INSTALL_ENDPOINT") as? String)?.trim()?.takeIf { it.isNotEmpty() }
-  ?: "https://logarhythm-installs.yasinjahantigh.workers.dev/hit"
+  ?: ""
 
 android {
   namespace = "com.yasinjahantigh.logarhythm"
@@ -87,7 +88,7 @@ android {
   buildToolsVersion = "35.0.0"
 
   defaultConfig {
-    applicationId = "com.yasinjahantigh.logarhythm"
+    applicationId = "app.welisten.android"
     minSdk = 26
     targetSdk = 35
     versionCode = appVersionCode
@@ -97,6 +98,7 @@ android {
     buildConfigField("boolean", "SELF_UPDATE_ENABLED", "$selfUpdateEnabled")
     buildConfigField("boolean", "ENABLE_DOWNLOADER", "$enableDownloader")
     buildConfigField("boolean", "ENABLE_YOUTUBE_DOWNLOADER", "$enableYoutubeDownloader")
+    buildConfigField("boolean", "TELEMETRY_ENABLED", "false")
   }
 
   val ksPath = System.getenv("KEYSTORE_PATH") ?: findProperty("KEYSTORE_PATH") as? String
@@ -173,7 +175,7 @@ android {
     buildConfig = true
   }
   androidResources {
-    localeFilters += listOf("en", "fa")
+    localeFilters += listOf("en", "fa", "es")
   }
   bundle {
     language {
@@ -194,9 +196,6 @@ android {
         "DebugProbesKt.bin"
       )
     }
-    // yt-dlp runs its bundled Python and ffmpeg from nativeLibraryDir, so the .so payload
-    // must be extracted at install time instead of loaded straight from the APK.
-    jniLibs { useLegacyPackaging = true }
   }
   splits {
     abi {
@@ -289,9 +288,7 @@ dependencies {
   implementation(libs.androidx.hilt.work)
   "ksp"(libs.androidx.hilt.compiler)
   implementation(libs.okhttp)
-  implementation(libs.youtubedl.android)
   implementation(libs.zxing.core)
-  implementation(libs.play.services.code.scanner)
 
   testImplementation(libs.androidx.core)
   testImplementation(libs.junit)
