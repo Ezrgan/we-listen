@@ -17,7 +17,6 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <application
@@ -41,19 +40,6 @@
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.SEND" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="text/plain" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data
-                    android:scheme="logarhythm"
-                    android:host="sync" />
             </intent-filter>
         </activity>
 
@@ -104,12 +90,6 @@
             android:foregroundServiceType="dataSync"
             tools:node="merge" />
 
-        <!-- Opt-in background remote control & sync keep-alive (handles API 35 onTimeout safely). -->
-        <service
-            android:name="com.yasinjahantigh.logarhythm.data.sync.SyncKeepAliveService"
-            android:exported="false"
-            android:foregroundServiceType="dataSync" />
-
         <!-- HiltWorkerFactory is provided by LogaRhythmApp, so WorkManager must initialize on demand. -->
         <provider
             android:name="androidx.startup.InitializationProvider"
@@ -121,14 +101,6 @@
                 android:value="androidx.startup"
                 tools:node="remove" />
         </provider>
-
-        <receiver
-            android:name="com.yasinjahantigh.logarhythm.data.download.DownloadActionReceiver"
-            android:exported="false" />
-
-        <receiver
-            android:name="com.yasinjahantigh.logarhythm.data.radar.ReleaseRadarActionReceiver"
-            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

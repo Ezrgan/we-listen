@@ -21,7 +21,6 @@ import com.yasinjahantigh.logarhythm.domain.model.DownloadQuality
 import com.yasinjahantigh.logarhythm.domain.model.DownloadSearchResult
 import com.yasinjahantigh.logarhythm.domain.model.DownloadStatus
 import com.yasinjahantigh.logarhythm.domain.repository.DownloadRepository
-import com.yausername.youtubedl_android.YoutubeDL
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -113,7 +112,6 @@ class DownloadRepositoryImpl @Inject constructor(
     override suspend fun cancel(id: String) {
         AppLog.i("Download", "Cancelled id=$id")
         dao.markCancelled(id, System.currentTimeMillis())
-        runCatching { YoutubeDL.getInstance().destroyProcessById(id) }
         saavnDownloader.cancel(id)
         radioJavanDownloader.cancel(id)
         WorkManager.getInstance(context).cancelUniqueWork(workName(id))

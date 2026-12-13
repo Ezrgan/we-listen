@@ -13,16 +13,6 @@ import com.yasinjahantigh.logarhythm.core.logging.SharedLog
 import com.yasinjahantigh.logarhythm.core.utils.AudioArtworkFetcher
 import com.yasinjahantigh.logarhythm.data.analytics.AppLog
 import com.yasinjahantigh.logarhythm.data.analytics.AppLogBuffer
-import com.yasinjahantigh.logarhythm.data.analytics.CrashReportHandler
-import com.yasinjahantigh.logarhythm.data.analytics.CrashUploadWorker
-import com.yasinjahantigh.logarhythm.data.analytics.InstallReporter
-import com.yasinjahantigh.logarhythm.data.analytics.WeeklyListeningStatsWorker
-import com.yasinjahantigh.logarhythm.data.datastore.PreferencesManager
-import com.yasinjahantigh.logarhythm.data.reco.RecoUploadWorker
-import com.yasinjahantigh.logarhythm.data.download.DownloadNotifications
-import com.yasinjahantigh.logarhythm.data.radar.ReleaseRadarNotifications
-import com.yasinjahantigh.logarhythm.data.radar.ReleaseRadarWorker
-import dagger.Lazy
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -39,13 +29,7 @@ class LogaRhythmApp : Application(), ImageLoaderFactory, Configuration.Provider 
     lateinit var workerFactory: HiltWorkerFactory
 
     @Inject
-    lateinit var installReporter: Lazy<InstallReporter>
-
-    @Inject
     lateinit var appLogBuffer: AppLogBuffer
-
-    @Inject
-    lateinit var preferencesManager: PreferencesManager
 
     private val appInitScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -65,23 +49,14 @@ class LogaRhythmApp : Application(), ImageLoaderFactory, Configuration.Provider 
                 SharedLog.Level.ERROR -> AppLog.e(tag, message, throwable)
             }
         }
-        CrashReportHandler.install(this, appLogBuffer, installReporter.get())
-        // Move notification channels, WorkManager initialization, and install ping off the main thread
-        // so cold startup reaches the first Compose frame without stalling on disk or binder I/O.
+        // We Listen! runs fully offline: no telemetry, crash uploads, release radar,
+        // recommendation sync or auto-updater are scheduled from application startup.
         appInitScope.launch {
             appLogBuffer.log(
                 "App",
-                "Started v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}, ${BuildConfig.DISTRIBUTION_CHANNEL}) " +
+                "Started v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) " +
                     "on ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} Android ${android.os.Build.VERSION.RELEASE} (SDK ${android.os.Build.VERSION.SDK_INT})"
             )
-            DownloadNotifications.createChannel(this@LogaRhythmApp)
-            ReleaseRadarNotifications.createChannel(this@LogaRhythmApp)
-            ReleaseRadarWorker.schedule(this@LogaRhythmApp)
-            CrashUploadWorker.enqueueIfPending(this@LogaRhythmApp)
-            WeeklyListeningStatsWorker.schedule(this@LogaRhythmApp)
-            RecoUploadWorker.schedule(this@LogaRhythmApp)
-            preferencesManager.ensureRecoConsentTimestamp()
-            installReporter.get().reportOnce()
         }
     }
 

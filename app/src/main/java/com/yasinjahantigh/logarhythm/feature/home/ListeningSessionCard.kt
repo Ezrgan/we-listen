@@ -43,9 +43,9 @@ import com.yasinjahantigh.logarhythm.ui.designsystem.bounceOnPress
 @Composable
 fun HomeQuickActionsBar(
     onShuffleAll: () -> Unit,
-    onDownloadClick: () -> Unit,
+    onDownloadClick: (() -> Unit)? = null,
     onCreatePlaylistClick: () -> Unit,
-    onAiMixClick: () -> Unit,
+    onAiMixClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val scheme = MaterialTheme.colorScheme
@@ -66,14 +66,16 @@ fun HomeQuickActionsBar(
             onClick = onShuffleAll,
             tag = "home_shuffle_all_button"
         )
-        QuickActionPill(
-            icon = Icons.Filled.CloudDownload,
-            label = stringResource(R.string.home_quick_download),
-            containerColor = scheme.secondaryContainer,
-            contentColor = scheme.onSecondaryContainer,
-            onClick = onDownloadClick,
-            tag = "home_download_banner"
-        )
+        if (onDownloadClick != null) {
+            QuickActionPill(
+                icon = Icons.Filled.CloudDownload,
+                label = stringResource(R.string.home_quick_download),
+                containerColor = scheme.secondaryContainer,
+                contentColor = scheme.onSecondaryContainer,
+                onClick = onDownloadClick,
+                tag = "home_download_banner"
+            )
+        }
         QuickActionPill(
             icon = Icons.AutoMirrored.Filled.PlaylistAdd,
             label = stringResource(R.string.home_quick_new_playlist),
@@ -82,15 +84,17 @@ fun HomeQuickActionsBar(
             onClick = onCreatePlaylistClick,
             tag = "home_create_playlist_button"
         )
-        QuickActionPill(
-            icon = Icons.Filled.AutoAwesome,
-            label = stringResource(R.string.home_quick_ai_mix),
-            containerColor = scheme.surfaceContainerHigh,
-            contentColor = scheme.onSurface,
-            border = BorderStroke(1.dp, scheme.outlineVariant.copy(alpha = 0.6f)),
-            onClick = onAiMixClick,
-            tag = "home_ai_banner"
-        )
+        if (onAiMixClick != null) {
+            QuickActionPill(
+                icon = Icons.Filled.AutoAwesome,
+                label = stringResource(R.string.home_quick_ai_mix),
+                containerColor = scheme.surfaceContainerHigh,
+                contentColor = scheme.onSurface,
+                border = BorderStroke(1.dp, scheme.outlineVariant.copy(alpha = 0.6f)),
+                onClick = onAiMixClick,
+                tag = "home_ai_banner"
+            )
+        }
     }
 }
 

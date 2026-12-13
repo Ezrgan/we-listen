@@ -134,10 +134,7 @@ fun HomeScreen(
     var selectedMixForDetail by remember { mutableStateOf<DailyMix?>(null) }
     var selectedMixTitleOverride by remember { mutableStateOf<String?>(null) }
     var selectedMixDescOverride by remember { mutableStateOf<String?>(null) }
-    var showMagicPlaylist by remember { mutableStateOf(false) }
     var showFeatureGuide by remember { mutableStateOf(false) }
-    var aiMixBase by remember { mutableStateOf<DailyMix?>(null) }
-    var inspectedRadarRelease by remember { mutableStateOf<com.yasinjahantigh.logarhythm.data.room.ArtistReleaseEntity?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -249,13 +246,6 @@ fun HomeScreen(
                         Text(text = stringResource(id = R.string.home_browse_library))
                     }
                 }
-                Spacer(modifier = Modifier.height(4.dp))
-                TextButton(
-                    onClick = onNavigateToDownload,
-                    modifier = Modifier.testTag("home_download_button")
-                ) {
-                    Text(text = stringResource(id = R.string.home_download_card_title))
-                }
             }
         } else {
             val bottomPadding = com.yasinjahantigh.logarhythm.ui.designsystem.LocalPlaybackBottomPadding.current
@@ -277,10 +267,7 @@ fun HomeScreen(
                             title = rightNow?.let { greetingFor(it.daypart) }
                                 ?: stringResource(id = R.string.home_title),
                             onSearchClick = onNavigateToSearch,
-                            onDownloadClick = onNavigateToDownload,
                             onStatsClick = if (totalTimeMs > 0L) onNavigateToStats else null,
-                            onSyncClick = onNavigateToSync,
-                            isJamActive = activeLiveJam != null,
                             modifier = Modifier.staggeredEntrance(0)
                         )
                     }
@@ -289,25 +276,6 @@ fun HomeScreen(
                         com.yasinjahantigh.logarhythm.ui.components.FeatureSpotlightBanner(
                             onOpenGuide = { showFeatureGuide = true }
                         )
-                    }
-
-                    if (activeLiveJam != null || activePeerListening != null) {
-                        item(key = "partner_listening_banner") {
-                            com.yasinjahantigh.logarhythm.feature.sync.PartnerListeningBanner(
-                                peer = activePeerListening,
-                                activeJam = activeLiveJam,
-                                jamRole = liveJamRole,
-                                onListenAlong = { activePeerListening?.let(viewModel::listenAlongToPeer) },
-                                onHandoff = { activePeerListening?.let(viewModel::handoffFromPeer) },
-                                onRemoteCommand = { cmd -> activePeerListening?.let { viewModel.sendPeerCommand(it, cmd) } },
-                                onOpenRemotePlayer = { activePeerListening?.let(viewModel::openRemotePlayer) },
-                                onJoinJam = viewModel::joinLiveJam,
-                                onOpenSync = onNavigateToSync,
-                                modifier = Modifier
-                                    .padding(horizontal = 16.dp, vertical = 6.dp)
-                                    .staggeredEntrance(1)
-                            )
-                        }
                     }
 
                     if (uiVisibility.homeShowRightNow) {
@@ -326,12 +294,7 @@ fun HomeScreen(
                         item(key = "quick_start") {
                             HomeQuickActionsBar(
                                 onShuffleAll = viewModel::shuffleAllTracks,
-                                onDownloadClick = onNavigateToDownload,
                                 onCreatePlaylistClick = { showCreatePlaylistDialog = true },
-                                onAiMixClick = {
-                                    aiMixBase = null
-                                    showMagicPlaylist = true
-                                },
                                 modifier = Modifier.staggeredEntrance(2)
                             )
                         }
@@ -517,52 +480,6 @@ fun HomeScreen(
                         }
                     }
 
-                    if (followedArtists.isNotEmpty() || libraryArtists.isNotEmpty()) {
-                        item(key = "release_radar") {
-                            ReleaseRadarHomeSection(
-                                followedArtists = followedArtists,
-                                releases = radarReleases,
-                                unseenCount = radarUnseenCount,
-                                refreshing = radarRefreshing,
-                                radarEnabled = releaseRadarEnabled,
-                                onRefresh = {
-                                    viewModel.refreshReleaseRadar { summary ->
-                                        coroutineScope.launch {
-                                            val msg = when {
-                                                summary.newReleases.isNotEmpty() ->
-                                                    context.getString(R.string.radar_found_new, summary.newReleases.size)
-                                                summary.suggestVpn ->
-                                                    context.getString(R.string.radar_check_failed_vpn)
-                                                else ->
-                                                    context.getString(R.string.radar_up_to_date)
-                                            }
-                                            snackbarHostState.showSnackbar(msg)
-                                        }
-                                    }
-                                },
-                                onDownloadRelease = { release ->
-                                    viewModel.downloadRadarRelease(release) { queued ->
-                                        coroutineScope.launch {
-                                            snackbarHostState.showSnackbar(
-                                                context.getString(
-                                                    if (queued) R.string.download_added_to_queue
-                                                    else R.string.radar_download_not_found
-                                                )
-                                            )
-                                        }
-                                    }
-                                },
-                                onDismissRelease = viewModel::dismissRadarRelease,
-                                onMarkSeen = viewModel::markRadarSeen,
-                                onUnfollowArtist = viewModel::unfollowArtist,
-                                onSetRadarEnabled = viewModel::setReleaseRadarEnabled,
-                                onInspectRelease = { release -> inspectedRadarRelease = release },
-                                libraryArtists = libraryArtists,
-                                onToggleFollowArtist = viewModel::toggleFollowArtist
-                            )
-                        }
-                    }
-
                     if (uiVisibility.homeShowMoods) {
                         item(key = "moods") {
                             Column {
@@ -694,10 +611,6 @@ fun HomeScreen(
             onPlayAll = { viewModel.playTracks(mix.tracks, 0) },
             onShufflePlay = { viewModel.playTracks(mix.tracks.shuffled(), 0) },
             onTrackClick = { index -> viewModel.playTracks(mix.tracks, index) },
-            onRebuildWithAi = {
-                aiMixBase = mix
-                showMagicPlaylist = true
-            },
             titleOverride = selectedMixTitleOverride,
             descriptionOverride = selectedMixDescOverride
         )
@@ -722,49 +635,6 @@ fun HomeScreen(
         )
     }
 
-    if (showMagicPlaylist) {
-        MagicPlaylistSheet(
-            baseMix = aiMixBase,
-            onPlayMix = { tracks -> viewModel.playTracks(tracks, 0) },
-            onDismiss = {
-                showMagicPlaylist = false
-                aiMixBase = null
-            },
-            onOpenSettings = {
-                showMagicPlaylist = false
-                aiMixBase = null
-                onNavigateToSettings()
-            }
-        )
-    }
-
-    inspectedRadarRelease?.let { release ->
-        val detailResult = remember(release) { viewModel.releaseToSearchResult(release) }
-        val localTrack = remember(release, allTracks) {
-            viewModel.findLocalTrack(release.artistName, release.title)
-        }
-        val sourceOverride = if (release.source.equals("itunes", ignoreCase = true)) "iTunes" else null
-        com.yasinjahantigh.logarhythm.feature.download.OnlineTrackDetailSheet(
-            result = detailResult,
-            activeItem = null,
-            isOnDevice = localTrack != null,
-            onDownload = {
-                viewModel.downloadRadarRelease(release) { queued ->
-                    coroutineScope.launch {
-                        snackbarHostState.showSnackbar(
-                            context.getString(
-                                if (queued) R.string.download_added_to_queue
-                                else R.string.radar_download_not_found
-                            )
-                        )
-                    }
-                }
-            },
-            onPlayLocal = localTrack?.let { lt -> { viewModel.playTracks(listOf(lt), 0) } },
-            sourceLabelOverride = sourceOverride,
-            onDismiss = { inspectedRadarRelease = null }
-        )
-    }
 }
 
 private enum class JumpShelf(@androidx.annotation.StringRes val titleRes: Int) {

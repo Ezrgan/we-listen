@@ -64,8 +64,7 @@ fun MainScreen(
     playerViewModel: PlayerViewModel = hiltViewModel(),
     /** Artwork-derived tint (decoded once in MainActivity, cached). Tints player chrome only. */
     seedTint: androidx.compose.ui.graphics.Color? = null,
-    shareEventSeq: Int = 0,
-    syncEventSeq: Int = 0
+    shareEventSeq: Int = 0
 ) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -74,14 +73,6 @@ fun MainScreen(
     LaunchedEffect(shareEventSeq) {
         if (shareEventSeq > 0) {
             navController.navigate(NavDestination.ROUTE_DOWNLOAD) {
-                launchSingleTop = true
-            }
-        }
-    }
-
-    LaunchedEffect(syncEventSeq) {
-        if (syncEventSeq > 0) {
-            navController.navigate(NavDestination.ROUTE_SYNC) {
                 launchSingleTop = true
             }
         }
@@ -310,12 +301,6 @@ fun MainScreen(
                     onNavigateToArtist = { artistName ->
                         playerViewModel.collapse()
                         navController.navigate(NavDestination.createArtistDetailRoute(artistName))
-                    },
-                    onNavigateToSync = {
-                        playerViewModel.collapse()
-                        navController.navigate(NavDestination.ROUTE_SYNC) {
-                            launchSingleTop = true
-                        }
                     }
                 )
             }
