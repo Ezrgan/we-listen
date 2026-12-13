@@ -8,7 +8,9 @@ java {
 }
 
 kotlin {
-    jvmToolchain(21)
+    // La VM de desarrollo solo tiene JDK 17 y la auto-provisión de toolchains
+    // (foojay) no puede descargar por el proxy. Usamos el JDK disponible.
+    jvmToolchain(17)
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
     }
