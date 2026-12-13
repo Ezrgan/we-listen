@@ -45,8 +45,8 @@ object RoomProtocolCodec {
 
             is WelcomeMessage -> JSONObject()
                 .put("roomInfo", message.roomInfo.toJson())
-                .put("members", message.members.toJson())
-                .put("queue", message.queue.toJson())
+                .put("members", message.members.membersToJson())
+                .put("queue", message.queue.queueItemsToJson())
                 .put("playbackState", message.playbackState?.toJson() ?: JSONObject.NULL)
                 .put("readyByTrack", message.readyByTrack.toJson())
 
@@ -58,10 +58,10 @@ object RoomProtocolCodec {
 
             is QueueUpdatedMessage -> JSONObject()
                 .put("version", message.version)
-                .put("queue", message.queue.toJson())
+                .put("queue", message.queue.queueItemsToJson())
 
             is MemberUpdatedMessage -> JSONObject()
-                .put("members", message.members.toJson())
+                .put("members", message.members.membersToJson())
 
             is PlayScheduledMessage -> JSONObject()
                 .put("queueItemId", message.queueItemId)
@@ -345,10 +345,10 @@ private fun JSONObject.toPlaybackState(): PlaybackState =
         playbackSeq = getInt("playbackSeq"),
     )
 
-private fun List<RoomMember>.toJson(): JSONArray =
+private fun List<RoomMember>.membersToJson(): JSONArray =
     JSONArray().also { array -> forEach { array.put(it.toJson()) } }
 
-private fun List<QueueItem>.toJson(): JSONArray =
+private fun List<QueueItem>.queueItemsToJson(): JSONArray =
     JSONArray().also { array -> forEach { array.put(it.toJson()) } }
 
 private fun Map<String, Set<String>>.toJson(): JSONObject =

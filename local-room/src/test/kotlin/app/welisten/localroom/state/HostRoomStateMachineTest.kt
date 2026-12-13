@@ -56,8 +56,8 @@ class HostRoomStateMachineTest {
         return id
     }
 
-    private fun addTrack(seed: Int = 1): String {
-        val result = machine.addToQueue(HOST_ID, track(seed))
+    private fun addTrack(seed: Int = 1, durationMs: Long = 180_000L): String {
+        val result = machine.addToQueue(HOST_ID, track(seed, durationMs))
         assertTrue("add track failed: $result", result is RoomResult.Success)
         return (result as RoomResult.Success).value.itemId
     }

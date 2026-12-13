@@ -23,14 +23,13 @@ class ClockSynchronizerTest {
         return longArrayOf(t1, t2, t3, t4)
     }
 
-    private fun add(sync: ClockSynchronizer, sample: LongArray) {
+    private fun add(sync: ClockSynchronizer, sample: LongArray) =
         sync.addSample(sample[0], sample[1], sample[2], sample[3])
-    }
 
     @Test
     fun `rtt and offset follow the NTP formulas`() {
         val sync = ClockSynchronizer()
-        val estimate = sync.addSample(*sample(t1 = 1_000L, offsetMs = 500L))
+        val estimate = add(sync, sample(t1 = 1_000L, offsetMs = 500L))
 
         requireNotNull(estimate)
         assertEquals(500L, estimate.offsetMs)
@@ -52,11 +51,11 @@ class ClockSynchronizerTest {
     fun `samples with rtt at or above two seconds are discarded`() {
         val sync = ClockSynchronizer()
         val exactlyTwoSeconds = sample(t1 = 1_000L, offsetMs = 10L, forwardMs = 1_500L, backwardMs = 500L)
-        assertNull(sync.addSample(*exactlyTwoSeconds))
+        assertNull(add(sync, exactlyTwoSeconds))
         assertEquals(0, sync.sampleCount())
 
         val valid = sample(t1 = 1_000L, offsetMs = 10L, forwardMs = 1_000L, backwardMs = 999L)
-        requireNotNull(sync.addSample(*valid))
+        requireNotNull(add(sync, valid))
         assertEquals(1, sync.sampleCount())
     }
 
