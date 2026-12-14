@@ -155,6 +155,7 @@ class HostRoomStateMachine(
     /** Actualiza el RTT medido para un miembro (usado por el heartbeat de conexión). */
     @Synchronized
     fun updateMemberRtt(memberId: String, rttMs: Long): RoomResult<Unit> {
+        if (closed) return failure(RoomErrorCode.ROOM_CLOSED, "Room is closed")
         if (rttMs < 0L) {
             return failure(RoomErrorCode.INVALID_ARGUMENT, "rttMs must not be negative")
         }

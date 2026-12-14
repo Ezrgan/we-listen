@@ -392,6 +392,7 @@ class HostRoomStateMachineTest {
         assertEquals(RoomErrorCode.ROOM_CLOSED, machine.join("c2", "Dos").errorOrNull()?.code)
         assertEquals(RoomErrorCode.ROOM_CLOSED, machine.addToQueue(CLIENT_ID, track(9)).errorOrNull()?.code)
         assertEquals(RoomErrorCode.ROOM_CLOSED, machine.play(HOST_ID).errorOrNull()?.code)
+        assertEquals(RoomErrorCode.ROOM_CLOSED, machine.updateMemberRtt(CLIENT_ID, 10L).errorOrNull()?.code)
         assertEquals(RoomErrorCode.ROOM_CLOSED, machine.closeRoom(HOST_ID).errorOrNull()?.code)
         assertNull(machine.playback)
     }
