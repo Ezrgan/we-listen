@@ -1067,7 +1067,7 @@ object LyricVideoExporter {
             canvas.restore()
         }
 
-        // 6. Animated LogaRhythm End Card Outro ("لوگاریتم · LogaRhythm")
+        // 6. Animated We Listen! End Card Outro
         if (outroProgress > 0.05f) {
             drawOutroCard(
                 canvas = canvas,
