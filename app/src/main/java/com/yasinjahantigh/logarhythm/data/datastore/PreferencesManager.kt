@@ -458,7 +458,7 @@ class PreferencesManager @Inject constructor(
     }
 
     val isLrclibEnabled: Flow<Boolean> = dataStore.data.map { preferences ->
-        preferences[keyLrclibEnabled] ?: true
+        preferences[keyLrclibEnabled] ?: false
     }.distinctUntilChanged()
 
     suspend fun setLrclibEnabled(enabled: Boolean) {
@@ -468,7 +468,7 @@ class PreferencesManager @Inject constructor(
     }
 
     val isGeniusEnabled: Flow<Boolean> = dataStore.data.map { preferences ->
-        preferences[keyGeniusEnabled] ?: true
+        preferences[keyGeniusEnabled] ?: false
     }.distinctUntilChanged()
 
     suspend fun setGeniusEnabled(enabled: Boolean) {
@@ -479,11 +479,11 @@ class PreferencesManager @Inject constructor(
 
     val lyricsSourcePreferences: Flow<LyricsSourcePreferences> = dataStore.data.map { preferences ->
         LyricsSourcePreferences(
-            lrclib = preferences[keyLrclibEnabled] ?: true,
+            lrclib = preferences[keyLrclibEnabled] ?: false,
             netease = preferences[keyNeteaseEnabled] ?: false,
             kugou = preferences[keyKugouEnabled] ?: false,
-            lyricsOvh = preferences[keyLyricsOvhEnabled] ?: true,
-            genius = preferences[keyGeniusEnabled] ?: true,
+            lyricsOvh = preferences[keyLyricsOvhEnabled] ?: false,
+            genius = preferences[keyGeniusEnabled] ?: false,
             custom = preferences[keyCustomLyricsEnabled] ?: false,
             customUrl = preferences[keyCustomLyricsUrl]?.takeIf { it.isNotBlank() }
         )

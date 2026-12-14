@@ -99,6 +99,10 @@ class ArtistPhotoRepository @Inject constructor(
             if (existing.isCustom || !force) return existing.uri
         }
 
+        // We Listen! runs offline: only locally stored/custom portraits are used, never the network.
+        return existing?.uri
+
+        @Suppress("UNREACHABLE_CODE")
         val now = System.currentTimeMillis()
         if (!force) {
             val lastAttempt = attemptedInSession[key]
@@ -133,6 +137,9 @@ class ArtistPhotoRepository @Inject constructor(
 
     /** Gently warms up portraits for visible artists in the Library grid without hammering the network. */
     fun prefetchBatch(artistNames: List<String>, limit: Int = 10) {
+        // Offline build: no background portrait fetch.
+        return
+        @Suppress("UNREACHABLE_CODE")
         scope.launch {
             var fetched = 0
             for (name in artistNames) {
@@ -147,6 +154,9 @@ class ArtistPhotoRepository @Inject constructor(
     }
 
     suspend fun searchPhotoCandidates(query: String): List<ArtistPhotoCandidate> = withContext(Dispatchers.IO) {
+        // Offline build: online photo search is disabled.
+        return@withContext emptyList()
+        @Suppress("UNREACHABLE_CODE")
         val term = query.trim()
         if (term.isBlank()) return@withContext emptyList()
 

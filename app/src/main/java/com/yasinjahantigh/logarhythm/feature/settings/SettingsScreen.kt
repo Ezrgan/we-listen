@@ -130,14 +130,11 @@ private enum class SettingsCategory(
     val titleRes: Int,
     val icon: ImageVector
 ) {
-    ACCOUNT(R.string.settings_category_account, Icons.Filled.Person),
     APPEARANCE(R.string.settings_category_appearance, Icons.Filled.ColorLens),
     CUSTOMIZATION(R.string.settings_category_customization, Icons.Filled.Tune),
     PLAYBACK(R.string.settings_category_playback, Icons.AutoMirrored.Filled.VolumeUp),
     LIBRARY(R.string.settings_category_library, Icons.Filled.LibraryMusic),
     LYRICS(R.string.settings_category_lyrics, Icons.Filled.Lyrics),
-    AI_DATA(R.string.settings_category_ai, Icons.Filled.AutoAwesome),
-    PRIVACY_FEEDBACK(R.string.settings_category_privacy_feedback, Icons.Filled.Shield),
     ABOUT(R.string.settings_category_about, Icons.Filled.Info)
 }
 
@@ -149,8 +146,6 @@ fun SettingsScreen(
     onNavigateToEqualizer: () -> Unit = {},
     onNavigateToLibraryTools: () -> Unit = {},
     onNavigateToTheme: () -> Unit = {},
-    onNavigateToDownload: () -> Unit = {},
-    onNavigateToSync: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
@@ -162,15 +157,6 @@ fun SettingsScreen(
     val excludedFolders by viewModel.excludedFolders.collectAsStateWithLifecycle()
     val showSystemAudio by viewModel.showSystemAudio.collectAsStateWithLifecycle()
     val allFolders by viewModel.allFolders.collectAsStateWithLifecycle()
-    val isLrclibEnabled by viewModel.isLrclibEnabled.collectAsStateWithLifecycle()
-    val isGeniusEnabled by viewModel.isGeniusEnabled.collectAsStateWithLifecycle()
-    val isNeteaseEnabled by viewModel.isNeteaseEnabled.collectAsStateWithLifecycle()
-    val isKugouEnabled by viewModel.isKugouEnabled.collectAsStateWithLifecycle()
-    val isLyricsOvhEnabled by viewModel.isLyricsOvhEnabled.collectAsStateWithLifecycle()
-    val isCustomLyricsEnabled by viewModel.isCustomLyricsEnabled.collectAsStateWithLifecycle()
-    val customLyricsUrl by viewModel.customLyricsUrl.collectAsStateWithLifecycle()
-    val sourceTestResults by viewModel.sourceTestResults.collectAsStateWithLifecycle()
-    val isTestingSources by viewModel.isTestingSources.collectAsStateWithLifecycle()
     val fadeSec by viewModel.fadeSec.collectAsStateWithLifecycle()
     val skipSilence by viewModel.skipSilence.collectAsStateWithLifecycle()
     val replayGainMode by viewModel.replayGainMode.collectAsStateWithLifecycle()
@@ -185,22 +171,9 @@ fun SettingsScreen(
     val artistNeverSplit by viewModel.artistNeverSplit.collectAsStateWithLifecycle()
     val hiddenLyrics by viewModel.hiddenLyricsTracks.collectAsStateWithLifecycle()
     val hiddenTracks by viewModel.hiddenTracks.collectAsStateWithLifecycle()
-    val aiSettings by viewModel.aiSettings.collectAsStateWithLifecycle()
-    val aiTestState by viewModel.aiTestState.collectAsStateWithLifecycle()
-    val updateState by viewModel.updateState.collectAsStateWithLifecycle()
-    val latestRelease by viewModel.latestRelease.collectAsStateWithLifecycle()
-    val autoCheckEnabled by viewModel.autoCheckEnabled.collectAsStateWithLifecycle()
-    val crashReportsEnabled by viewModel.crashReportsEnabled.collectAsStateWithLifecycle()
-    val weeklyStatsEnabled by viewModel.weeklyStatsEnabled.collectAsStateWithLifecycle()
-    val lyricsCrowdsourceEnabled by viewModel.lyricsCrowdsourceEnabled.collectAsStateWithLifecycle()
-    val recoContributionEnabled by viewModel.recoContributionEnabled.collectAsStateWithLifecycle()
-    val totalDeviceInstalls by viewModel.totalDeviceInstalls.collectAsStateWithLifecycle()
     val uiVisibility by viewModel.uiVisibility.collectAsStateWithLifecycle()
     val isFloatingModeActive by viewModel.isFloatingModeActive.collectAsStateWithLifecycle()
     val floatingLyricsPrefs by viewModel.floatingLyricsPrefs.collectAsStateWithLifecycle()
-    val syncPrefs by viewModel.syncPreferences.collectAsStateWithLifecycle()
-    val syncState by viewModel.syncState.collectAsStateWithLifecycle()
-    val syncPeerCount by viewModel.syncPeerCount.collectAsStateWithLifecycle()
     val onToggleFloatingMode = com.yasinjahantigh.logarhythm.feature.floating.rememberFloatingModeController(
         isFloatingActive = isFloatingModeActive,
         onToggleFloating = viewModel::toggleFloatingMode,
@@ -291,36 +264,7 @@ fun SettingsScreen(
     var showCornerDialog by remember { mutableStateOf(false) }
     var showMinLengthDialog by remember { mutableStateOf(false) }
     var showFoldersDialog by remember { mutableStateOf(false) }
-    var showCustomLyricsDialog by remember { mutableStateOf(false) }
-    var showLyricsTestDialog by remember { mutableStateOf(false) }
-    var showAiDialog by remember { mutableStateOf(false) }
-    var showFeatureGuide by remember { mutableStateOf(false) }
-    var showSuggestionsDialog by remember { mutableStateOf(false) }
-    var showBugReportSheet by remember { mutableStateOf(false) }
-    var showDiagnosticLogsSheet by remember { mutableStateOf(false) }
     var showLicensesSheet by remember { mutableStateOf(false) }
-
-    if (showAiDialog) {
-        AiSettingsDialog(
-            settings = aiSettings,
-            testState = aiTestState,
-            onTest = viewModel::testAiConnection,
-            onSave = { provider, baseUrl, model, apiKey ->
-                viewModel.saveAiSettings(provider, baseUrl, model, apiKey) {
-                    showAiDialog = false
-                }
-            },
-            onClearKey = {
-                viewModel.clearAiKey()
-                viewModel.resetAiTestState()
-            },
-            onDismiss = {
-                viewModel.resetAiTestState()
-                showAiDialog = false
-            },
-            onClearTestState = viewModel::resetAiTestState
-        )
-    }
 
     if (showLanguageDialog) {
         SingleChoiceDialog(
@@ -482,67 +426,6 @@ fun SettingsScreen(
         )
     }
 
-    if (showCustomLyricsDialog) {
-        TextInputDialog(
-            title = stringResource(R.string.settings_lyrics_custom_url_title),
-            initialValue = customLyricsUrl.orEmpty(),
-            label = stringResource(R.string.settings_lyrics_url_label),
-            placeholder = stringResource(R.string.settings_lyrics_custom_url_hint),
-            isValid = { it.startsWith("https://") && it.length > "https://".length },
-            invalidMessage = stringResource(R.string.settings_lyrics_custom_url_invalid),
-            onConfirm = { url ->
-                viewModel.setCustomLyricsUrl(url.ifBlank { null })
-                showCustomLyricsDialog = false
-            },
-            onDismiss = { showCustomLyricsDialog = false }
-        )
-    }
-
-    if (showLyricsTestDialog) {
-        LyricsTestDialog(
-            results = sourceTestResults.orEmpty(),
-            isTesting = isTestingSources,
-            onDismiss = {
-                showLyricsTestDialog = false
-                viewModel.dismissSourceTestResults()
-            }
-        )
-    }
-
-    if (showFeatureGuide) {
-        FeatureGuideSheet(onDismiss = { showFeatureGuide = false })
-    }
-
-    if (showSuggestionsDialog) {
-        SuggestionsDialog(
-            onSubmit = viewModel::sendSuggestion,
-            onDismiss = { showSuggestionsDialog = false }
-        )
-    }
-
-    if (showBugReportSheet) {
-        ShakeBugReportSheet(
-            recentLogsCount = viewModel.recentLogLineCount(),
-            onSubmit = viewModel::sendBugReport,
-            onOpenLogViewer = {
-                showBugReportSheet = false
-                showDiagnosticLogsSheet = true
-            },
-            onDismiss = { showBugReportSheet = false }
-        )
-    }
-
-    if (showDiagnosticLogsSheet) {
-        DiagnosticLogViewerSheet(
-            lineCountProvider = viewModel::recentLogLineCount,
-            sizeBytesProvider = viewModel::diagnosticLogSizeBytes,
-            reportLoader = viewModel::buildDiagnosticReport,
-            onShareFile = { title -> viewModel.shareDiagnosticLogFile(title) },
-            onClearLogs = viewModel::clearDiagnosticLogs,
-            onDismiss = { showDiagnosticLogsSheet = false }
-        )
-    }
-
     if (showLicensesSheet) {
         OpenSourceLicensesSheet(onDismiss = { showLicensesSheet = false })
     }
@@ -569,15 +452,6 @@ fun SettingsScreen(
         "sharp" -> stringResource(R.string.settings_corner_sharp)
         else -> stringResource(R.string.settings_corner_standard)
     }
-    val enabledLyricsCount = listOf(
-        isLrclibEnabled,
-        isGeniusEnabled,
-        isNeteaseEnabled,
-        isKugouEnabled,
-        isLyricsOvhEnabled,
-        isCustomLyricsEnabled
-    ).count { it }
-
     val uiEnabledCount = listOf(
         uiVisibility.playerShowFormatBadge,
         uiVisibility.playerShowSeekButtons,
@@ -598,30 +472,16 @@ fun SettingsScreen(
         uiVisibility.showArtistPortraitBadges
     ).count { it }
 
-    val accountSubtitle = when {
-        !syncPrefs.accountEmail.isNullOrBlank() -> syncPrefs.accountEmail!!
-        syncPrefs.hasAccount -> syncPrefs.recoveryCodePreview ?: stringResource(R.string.settings_hub_account_sub)
-        else -> stringResource(R.string.settings_hub_account_sub)
-    }
-
     val categorySubtitles: Map<SettingsCategory, String> = mapOf(
-        SettingsCategory.ACCOUNT to accountSubtitle,
         SettingsCategory.APPEARANCE to "$themeStyleLabel · $languageLabel",
         SettingsCategory.CUSTOMIZATION to stringResource(R.string.settings_hub_customization_sub, formatCount(uiEnabledCount), formatCount(17)),
         SettingsCategory.PLAYBACK to stringResource(R.string.settings_hub_playback_sub),
         SettingsCategory.LIBRARY to stringResource(R.string.settings_hub_library_sub),
-        SettingsCategory.LYRICS to "${formatCount(enabledLyricsCount)}/${formatCount(6)} · " +
-            stringResource(R.string.settings_lyrics_sources_desc),
-        SettingsCategory.AI_DATA to stringResource(R.string.settings_hub_ai_sub),
-        SettingsCategory.PRIVACY_FEEDBACK to stringResource(R.string.settings_hub_privacy_feedback_sub),
+        SettingsCategory.LYRICS to stringResource(R.string.settings_category_lyrics),
         SettingsCategory.ABOUT to "v${viewModel.installedVersion} · " + stringResource(R.string.settings_hub_about_sub)
     )
 
-    val visibleCategories = remember {
-        SettingsCategory.entries.filter {
-            it != SettingsCategory.AI_DATA && it != SettingsCategory.ACCOUNT
-        }
-    }
+    val visibleCategories = SettingsCategory.entries
 
     val playbackBottomPadding = LocalPlaybackBottomPadding.current
 
@@ -1081,317 +941,13 @@ fun SettingsScreen(
                         }
                     }
                     item {
-                        Surface(
-                            shape = RoundedCornerShape(18.dp),
-                            color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 8.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(14.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.VpnLock,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                                Spacer(modifier = Modifier.width(10.dp))
-                                Text(
-                                    text = stringResource(R.string.vpn_proactive_lyrics_hint),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSecondaryContainer
-                                )
-                            }
-                        }
-                    }
-                    item {
-                        var lyricsSourcesExpanded by remember { mutableStateOf(true) }
                         SettingsGroup(title = stringResource(R.string.settings_category_lyrics)) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { lyricsSourcesExpanded = !lyricsSourcesExpanded }
-                                    .defaultMinSize(minHeight = 60.dp)
-                                    .padding(horizontal = 14.dp, vertical = 9.dp)
-                                    .testTag("settings_lyrics_sources_expand"),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                SettingsIconTile(Icons.Filled.Lyrics)
-                                Spacer(modifier = Modifier.width(14.dp))
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = stringResource(R.string.settings_lyrics_sources_title),
-                                        style = MaterialTheme.typography.titleSmall,
-                                        fontWeight = FontWeight.SemiBold,
-                                        maxLines = 1
-                                    )
-                                    Text(
-                                        text = "${formatCount(enabledLyricsCount)}/${formatCount(6)} · " +
-                                            stringResource(R.string.settings_lyrics_sources_desc),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        maxLines = 2
-                                    )
-                                }
-                                Icon(
-                                    imageVector = if (lyricsSourcesExpanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            AnimatedVisibility(visible = lyricsSourcesExpanded) {
-                                Column {
-                                    HorizontalDivider(
-                                        modifier = Modifier.padding(horizontal = 14.dp),
-                                        thickness = 0.5.dp,
-                                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
-                                    )
-                                    SettingsSwitchItem(
-                                        title = stringResource(id = R.string.settings_lrclib_title),
-                                        subtitle = stringResource(id = R.string.settings_lrclib_desc),
-                                        icon = Icons.Filled.Lyrics,
-                                        checked = isLrclibEnabled,
-                                        onCheckedChange = viewModel::setLrclibEnabled,
-                                        rowTag = "settings_lrclib_item",
-                                        switchTag = "settings_lrclib_switch"
-                                    )
-                                    SettingsSwitchItem(
-                                        title = stringResource(id = R.string.settings_genius_title),
-                                        subtitle = stringResource(id = R.string.settings_genius_desc),
-                                        icon = Icons.Filled.Lyrics,
-                                        checked = isGeniusEnabled,
-                                        onCheckedChange = viewModel::setGeniusEnabled,
-                                        rowTag = "settings_genius_item",
-                                        switchTag = "settings_genius_switch"
-                                    )
-                                    SettingsSwitchItem(
-                                        title = stringResource(R.string.settings_lyrics_netease_title),
-                                        subtitle = stringResource(R.string.settings_lyrics_netease_desc),
-                                        icon = Icons.Filled.Lyrics,
-                                        checked = isNeteaseEnabled,
-                                        onCheckedChange = viewModel::setNeteaseEnabled,
-                                        rowTag = "settings_netease_item",
-                                        switchTag = "settings_netease_switch"
-                                    )
-                                    SettingsSwitchItem(
-                                        title = stringResource(R.string.settings_lyrics_kugou_title),
-                                        subtitle = stringResource(R.string.settings_lyrics_kugou_desc),
-                                        icon = Icons.Filled.Lyrics,
-                                        checked = isKugouEnabled,
-                                        onCheckedChange = viewModel::setKugouEnabled,
-                                        rowTag = "settings_kugou_item",
-                                        switchTag = "settings_kugou_switch"
-                                    )
-                                    SettingsSwitchItem(
-                                        title = stringResource(R.string.settings_lyrics_ovh_title),
-                                        subtitle = stringResource(R.string.settings_lyrics_ovh_desc),
-                                        icon = Icons.Filled.Lyrics,
-                                        checked = isLyricsOvhEnabled,
-                                        onCheckedChange = viewModel::setLyricsOvhEnabled,
-                                        rowTag = "settings_lyrics_ovh_item",
-                                        switchTag = "settings_lyrics_ovh_switch"
-                                    )
-                                    SettingsSwitchItem(
-                                        title = stringResource(R.string.settings_lyrics_custom_title),
-                                        subtitle = stringResource(R.string.settings_lyrics_custom_desc),
-                                        icon = Icons.Filled.Lyrics,
-                                        checked = isCustomLyricsEnabled,
-                                        onCheckedChange = viewModel::setCustomLyricsEnabled,
-                                        rowTag = "settings_custom_lyrics_item",
-                                        switchTag = "settings_custom_lyrics_switch"
-                                    )
-                                    SettingsActionItem(
-                                        title = stringResource(R.string.settings_lyrics_custom_url_title),
-                                        subtitle = customLyricsUrl ?: stringResource(R.string.settings_lyrics_custom_url_not_set),
-                                        icon = Icons.Filled.Language,
-                                        onClick = { showCustomLyricsDialog = true },
-                                        testTag = "settings_custom_lyrics_url_item"
-                                    )
-                                }
-                            }
-                            SettingsActionItem(
-                                title = stringResource(R.string.settings_lyrics_test_title),
-                                subtitle = if (isTestingSources) {
-                                    stringResource(R.string.lyrics_test_running)
-                                } else {
-                                    stringResource(R.string.settings_lyrics_test_desc)
-                                },
-                                icon = Icons.Filled.Lyrics,
-                                onClick = {
-                                    showLyricsTestDialog = true
-                                    if (!isTestingSources) viewModel.testLyricsSources()
-                                },
-                                testTag = "settings_lyrics_test_item"
-                            )
                             SettingsActionItem(
                                 title = stringResource(R.string.settings_hidden_lyrics_title),
                                 subtitle = stringResource(R.string.settings_hidden_lyrics_desc, hiddenLyrics.size),
                                 icon = Icons.Filled.VisibilityOff,
                                 onClick = { showHiddenLyricsDialog = true },
                                 testTag = "settings_hidden_lyrics_item"
-                            )
-                        }
-                    }
-                }
-
-                SettingsCategory.ACCOUNT -> {
-                    item {
-                        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
-                            com.yasinjahantigh.logarhythm.feature.sync.OfflineFirstAccountCard(
-                                accountId = syncPrefs.accountId,
-                                recoveryPreview = syncPrefs.recoveryCodePreview,
-                                revealedRecoveryCode = syncState.revealedRecoveryCode,
-                                accountEmail = syncPrefs.accountEmail,
-                                isBusy = syncState.isAccountBusy,
-                                isSyncing = syncState.isAccountSyncing,
-                                onCreateAccount = viewModel::createSyncAccount,
-                                onRecoverAccount = viewModel::recoverSyncAccount,
-                                onCopyRecoveryCode = {
-                                    val raw = viewModel.storedRecoveryCode()
-                                        ?: syncState.revealedRecoveryCode
-                                        ?: return@OfflineFirstAccountCard
-                                    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                                    cm?.setPrimaryClip(ClipData.newPlainText("recovery_code", raw))
-                                    Toast.makeText(context, context.getString(R.string.sync_account_code_copied), Toast.LENGTH_SHORT).show()
-                                },
-                                onSyncNow = viewModel::syncAccountNow,
-                                onSignOut = viewModel::signOutSyncAccount
-                            )
-                        }
-                    }
-                    item {
-                        SettingsGroup(title = stringResource(R.string.settings_category_data)) {
-                            SettingsActionItem(
-                                title = stringResource(R.string.settings_backup_title),
-                                subtitle = stringResource(R.string.settings_backup_desc),
-                                icon = Icons.Filled.Backup,
-                                onClick = {
-                                    val stamp = java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.ROOT).format(java.util.Date())
-                                    backupLauncher.launch("logarhythm-backup-$stamp.json")
-                                },
-                                testTag = "settings_backup_item"
-                            )
-                            SettingsActionItem(
-                                title = stringResource(R.string.settings_restore_title),
-                                subtitle = stringResource(R.string.settings_restore_desc),
-                                icon = Icons.Filled.Restore,
-                                onClick = { restoreLauncher.launch(arrayOf("application/json", "*/*")) },
-                                testTag = "settings_restore_item"
-                            )
-                            SettingsActionItem(
-                                title = stringResource(R.string.settings_export_m3u_title),
-                                subtitle = stringResource(R.string.settings_export_m3u_desc),
-                                icon = Icons.Filled.Upload,
-                                onClick = { exportPlaylistsLauncher.launch(null) },
-                                testTag = "settings_export_m3u_item"
-                            )
-                            SettingsActionItem(
-                                title = stringResource(R.string.settings_import_m3u_title),
-                                subtitle = stringResource(R.string.settings_import_m3u_desc),
-                                icon = Icons.AutoMirrored.Filled.PlaylistAdd,
-                                onClick = { importPlaylistsLauncher.launch(arrayOf("*/*")) },
-                                testTag = "settings_import_m3u_item"
-                            )
-                        }
-                    }
-                }
-
-                SettingsCategory.AI_DATA -> {
-                    item {
-                        SettingsGroup(title = stringResource(R.string.settings_category_ai)) {
-                            SettingsActionItem(
-                                title = stringResource(R.string.settings_ai_title),
-                                subtitle = if (aiSettings.hasKey) {
-                                    stringResource(
-                                        R.string.settings_ai_configured,
-                                        stringResource(
-                                            if (aiSettings.provider == AiProvider.GEMINI) {
-                                                R.string.settings_ai_provider_gemini
-                                            } else {
-                                                R.string.settings_ai_provider_openai
-                                            }
-                                        )
-                                    )
-                                } else {
-                                    stringResource(R.string.settings_ai_not_configured)
-                                },
-                                icon = Icons.Filled.AutoAwesome,
-                                onClick = {
-                                    viewModel.resetAiTestState()
-                                    showAiDialog = true
-                                },
-                                testTag = "settings_ai_item"
-                            )
-                        }
-                    }
-                }
-
-                SettingsCategory.PRIVACY_FEEDBACK -> {
-                    item {
-                        SettingsGroup(title = stringResource(R.string.settings_group_feedback)) {
-                            SettingsActionItem(
-                                title = stringResource(R.string.settings_suggestions_title),
-                                subtitle = stringResource(R.string.settings_suggestions_desc),
-                                icon = Icons.Filled.Feedback,
-                                onClick = { showSuggestionsDialog = true },
-                                testTag = "settings_suggestions_item"
-                            )
-                            SettingsActionItem(
-                                title = stringResource(R.string.settings_bug_report_title),
-                                subtitle = stringResource(R.string.settings_bug_report_desc),
-                                icon = Icons.Filled.BugReport,
-                                onClick = { showBugReportSheet = true },
-                                testTag = "settings_bug_report_item"
-                            )
-                            SettingsActionItem(
-                                title = stringResource(R.string.settings_diagnostic_logs_title),
-                                subtitle = stringResource(R.string.settings_diagnostic_logs_desc),
-                                icon = Icons.Filled.Info,
-                                onClick = { showDiagnosticLogsSheet = true },
-                                testTag = "settings_diagnostic_logs_item"
-                            )
-                        }
-                    }
-                    item {
-                        SettingsGroup(title = stringResource(R.string.settings_group_privacy_telemetry)) {
-                            SettingsSwitchItem(
-                                title = stringResource(R.string.privacy_consent_crash_title),
-                                subtitle = stringResource(R.string.privacy_consent_crash_desc),
-                                icon = Icons.Filled.BugReport,
-                                checked = crashReportsEnabled,
-                                onCheckedChange = viewModel::setCrashReportsEnabled,
-                                rowTag = "settings_crash_reports_item",
-                                switchTag = "settings_crash_reports_switch"
-                            )
-                            SettingsSwitchItem(
-                                title = stringResource(R.string.privacy_consent_weekly_title),
-                                subtitle = stringResource(R.string.privacy_consent_weekly_desc),
-                                icon = Icons.Filled.BarChart,
-                                checked = weeklyStatsEnabled,
-                                onCheckedChange = viewModel::setWeeklyStatsEnabled,
-                                rowTag = "settings_weekly_stats_item",
-                                switchTag = "settings_weekly_stats_switch"
-                            )
-                            SettingsSwitchItem(
-                                title = stringResource(R.string.settings_lyrics_crowdsource_title),
-                                subtitle = stringResource(R.string.settings_lyrics_crowdsource_desc),
-                                icon = Icons.Filled.Shield,
-                                checked = lyricsCrowdsourceEnabled,
-                                onCheckedChange = viewModel::setLyricsCrowdsourceEnabled,
-                                rowTag = "settings_lyrics_crowdsource_item",
-                                switchTag = "settings_lyrics_crowdsource_switch"
-                            )
-                            SettingsSwitchItem(
-                                title = stringResource(R.string.settings_reco_consent_title),
-                                subtitle = stringResource(R.string.settings_reco_consent_desc),
-                                icon = Icons.Filled.AutoAwesome,
-                                checked = recoContributionEnabled,
-                                onCheckedChange = viewModel::setRecoContributionEnabled,
-                                rowTag = "settings_reco_consent_item",
-                                switchTag = "settings_reco_consent_switch"
                             )
                         }
                     }
@@ -1413,64 +969,6 @@ fun SettingsScreen(
                                 onClick = { showLicensesSheet = true },
                                 testTag = "settings_licenses_item"
                             )
-                            SettingsActionItem(
-                                title = stringResource(R.string.settings_github_title),
-                                subtitle = stringResource(R.string.settings_github_desc),
-                                icon = Icons.Filled.Code,
-                                onClick = {
-                                    runCatching {
-                                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Yasinjahantigh/LogaRhythm-Android"))
-                                        context.startActivity(intent)
-                                    }
-                                },
-                                testTag = "settings_github_item"
-                            )
-                            SettingsActionItem(
-                                title = stringResource(R.string.settings_donate_daramet_title),
-                                subtitle = stringResource(R.string.settings_donate_daramet_desc),
-                                icon = Icons.Filled.Favorite,
-                                onClick = {
-                                    runCatching {
-                                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://daramet.com/yasinjahantigh"))
-                                        context.startActivity(intent)
-                                    }
-                                },
-                                testTag = "settings_donate_daramet_item"
-                            )
-                            SettingsActionItem(
-                                title = stringResource(R.string.settings_donate_ton_title),
-                                subtitle = stringResource(R.string.settings_donate_ton_desc),
-                                icon = Icons.Filled.ContentCopy,
-                                onClick = {
-                                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                                    clipboard?.setPrimaryClip(
-                                        ClipData.newPlainText(
-                                            "GRAM (TON)",
-                                            "UQD-le1G2GZN7rF8PE0PKZ6BeyqKGDqaby6IZvcmw5VgLNZj"
-                                        )
-                                    )
-                                    Toast.makeText(
-                                        context,
-                                        context.getString(R.string.settings_donate_ton_copied),
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                },
-                                testTag = "settings_donate_ton_item"
-                            )
-                            if (viewModel.installStatsAvailable) {
-                                val installSubtitle = if (totalDeviceInstalls != null && totalDeviceInstalls!! > 0) {
-                                    stringResource(R.string.settings_install_stats_count, formatCount(totalDeviceInstalls!!.toInt())) +
-                                        " · " + stringResource(R.string.settings_install_stats_desc)
-                                } else {
-                                    stringResource(R.string.settings_install_stats_desc)
-                                }
-                                SettingsInfoItem(
-                                    title = stringResource(R.string.settings_install_stats_title),
-                                    subtitle = installSubtitle,
-                                    icon = Icons.Filled.Info,
-                                    testTag = "settings_install_stats_item"
-                                )
-                            }
                         }
                     }
                 }
@@ -1524,8 +1022,7 @@ fun SettingsScreen(
                             SettingsQuickShortcutsGrid(
                                 onEqualizer = onNavigateToEqualizer,
                                 onStats = onNavigateToStats,
-                                onTagFixer = onNavigateToLibraryTools,
-                                onGuide = { showFeatureGuide = true }
+                                onTagFixer = onNavigateToLibraryTools
                             )
                             Spacer(modifier = Modifier.height(14.dp))
                         }
@@ -1605,7 +1102,6 @@ fun SettingsScreen(
                                     onEqualizer = onNavigateToEqualizer,
                                     onStats = onNavigateToStats,
                                     onTagFixer = onNavigateToLibraryTools,
-                                    onGuide = { showFeatureGuide = true },
                                     modifier = Modifier.staggeredEntrance(1)
                                 )
                                 Spacer(modifier = Modifier.height(16.dp))
@@ -1665,7 +1161,6 @@ private fun SettingsQuickShortcutsGrid(
     onStats: () -> Unit,
     onTagFixer: () -> Unit,
     onDownload: (() -> Unit)? = null,
-    onGuide: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -1711,37 +1206,6 @@ private fun SettingsQuickShortcutsGrid(
                     onClick = onDownload,
                     modifier = Modifier.weight(1f),
                     testTag = "settings_download_item"
-                )
-            }
-        }
-        val guideInteraction = remember { MutableInteractionSource() }
-        Surface(
-            onClick = onGuide,
-            interactionSource = guideInteraction,
-            shape = RoundedCornerShape(18.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
-            modifier = Modifier
-                .fillMaxWidth()
-                .bounceOnPress(guideInteraction)
-                .testTag("settings_feature_guide_item")
-        ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                SettingsIconTile(Icons.Filled.AutoAwesome)
-                Spacer(modifier = Modifier.width(12.dp))
-                Text(
-                    text = stringResource(R.string.feature_guide_title),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.weight(1f)
-                )
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
