@@ -36,7 +36,7 @@ object RoomProtocolCodec {
 
             is QueueAddMessage -> JSONObject()
                 .put("trackHash", message.trackHash)
-                .put("meta", message.meta.toJson())
+                .put("meta", message.meta.toQueueAddMetaJson())
 
             is TrackReadyMessage -> JSONObject()
                 .put("trackHash", message.trackHash)
@@ -123,10 +123,15 @@ object RoomProtocolCodec {
                     t1 = payload.getLong("t1"),
                 )
 
-                MessageType.QUEUE_ADD -> QueueAddMessage(
-                    trackHash = payload.getString("trackHash"),
-                    meta = payload.getJSONObject("meta").toRoomTrackMeta(),
-                )
+                MessageType.QUEUE_ADD -> {
+                    // El contrato solo envía `trackHash` fuera de `meta`; el hash
+                    // dentro de la metadata es redundante y se ignora al decodificar.
+                    val trackHash = payload.getString("trackHash")
+                    QueueAddMessage(
+                        trackHash = trackHash,
+                        meta = payload.getJSONObject("meta").toRoomTrackMeta(sha256Override = trackHash),
+                    )
+                }
 
                 MessageType.TRACK_READY -> TrackReadyMessage(
                     trackHash = payload.getString("trackHash"),
@@ -297,9 +302,19 @@ private fun RoomTrackMeta.toJson(): JSONObject =
         .put("sizeBytes", sizeBytes)
         .put("hasArtwork", hasArtwork)
 
-private fun JSONObject.toRoomTrackMeta(): RoomTrackMeta =
+private fun RoomTrackMeta.toQueueAddMetaJson(): JSONObject =
+    JSONObject()
+        .put("title", title)
+        .put("artist", artist)
+        .put("album", album ?: JSONObject.NULL)
+        .put("durationMs", durationMs)
+        .put("mimeType", mimeType)
+        .put("sizeBytes", sizeBytes)
+        .put("hasArtwork", hasArtwork)
+
+private fun JSONObject.toRoomTrackMeta(sha256Override: String? = null): RoomTrackMeta =
     RoomTrackMeta(
-        sha256 = getString("sha256"),
+        sha256 = sha256Override ?: getString("sha256"),
         title = getString("title"),
         artist = getString("artist"),
         album = if (isNull("album")) null else getString("album"),

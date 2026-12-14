@@ -7,6 +7,7 @@ import app.welisten.localroom.model.RoomMember
 import app.welisten.localroom.model.RoomTrackMeta
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.fail
 import org.junit.Test
 
@@ -133,6 +134,37 @@ class RoomProtocolCodecTest {
         )
         assertRoundTrip(ErrorMessage(code = "HOST_ONLY", message = "Only the Host can do that"))
         assertRoundTrip(RoomClosedMessage(reason = "host_closed"))
+    }
+
+    @Test
+    fun `queue add keeps the hash outside of the metadata on the wire`() {
+        val json = JSONObject(RoomProtocolCodec.encode(QueueAddMessage(trackHash = hash, meta = track)))
+
+        assertEquals(hash, json.getJSONObject("payload").getString("trackHash"))
+        assertFalse(json.getJSONObject("payload").getJSONObject("meta").has("sha256"))
+    }
+
+    @Test
+    fun `queue add decodes the documented metadata without sha256`() {
+        val payload = JSONObject()
+            .put("trackHash", hash)
+            .put(
+                "meta",
+                JSONObject()
+                    .put("title", "Cancion")
+                    .put("artist", "Artista")
+                    .put("album", JSONObject.NULL)
+                    .put("durationMs", 210_000L)
+                    .put("mimeType", "audio/mpeg")
+                    .put("sizeBytes", 5_000_000L)
+                    .put("hasArtwork", true),
+            )
+
+        val decoded = RoomProtocolCodec.decode(
+            JSONObject().put("type", MessageType.QUEUE_ADD).put("payload", payload).toString(),
+        )
+
+        assertEquals(QueueAddMessage(trackHash = hash, meta = track), decoded)
     }
 
     @Test
