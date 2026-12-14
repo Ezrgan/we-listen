@@ -22,7 +22,7 @@ class ThemeViewModel @Inject constructor(
 ) : ViewModel() {
 
     val themeStyle: StateFlow<String> = preferencesManager.themeStyle
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "album_art")
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "preset")
 
     val themePresetId: StateFlow<String> = preferencesManager.themePresetId
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ThemePresets.DEFAULT_ID)

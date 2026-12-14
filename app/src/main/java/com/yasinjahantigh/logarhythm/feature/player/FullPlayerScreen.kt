@@ -15,7 +15,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -1344,20 +1344,26 @@ private fun PlayerBackdrop(
         animationSpec = tween(durationMillis = 550, easing = FastOutSlowInEasing),
         label = "backdrop_silence_mix"
     )
-    val breathTransition = rememberInfiniteTransition(label = "backdrop_silence_breath")
-    val breathWaveState = breathTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1900, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "backdrop_silence_wave"
-    )
+    // Only run the breathing animation during instrumental silence; at rest the player
+    // must not keep an infinite transition ticking on low-end devices.
+    val breathWaveState: State<Float> = if (silencePulseActive) {
+        val breathTransition = rememberInfiniteTransition(label = "backdrop_silence_breath")
+        breathTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 1900, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "backdrop_silence_wave"
+        )
+    } else {
+        remember { mutableFloatStateOf(0f) }
+    }
     Box(
         modifier = modifier
             .fillMaxSize()
-            .drawBehind {
+            .drawWithCache {
                 val tint = tintState.value
                 val surfaceTint = Color(
                     androidx.core.graphics.ColorUtils.blendARGB(
@@ -1366,41 +1372,40 @@ private fun PlayerBackdrop(
                         0.14f
                     )
                 )
-                drawRect(color = surfaceTint)
-                drawRect(
-                    brush = Brush.radialGradient(
-                        colors = listOf(tint.copy(alpha = 0.48f), tint.copy(alpha = 0.18f), Color.Transparent),
-                        center = Offset(size.width * 0.5f, size.height * 0.22f),
-                        radius = size.maxDimension * 0.78f
-                    )
+                val tintBrush = Brush.radialGradient(
+                    colors = listOf(tint.copy(alpha = 0.48f), tint.copy(alpha = 0.18f), Color.Transparent),
+                    center = Offset(size.width * 0.5f, size.height * 0.22f),
+                    radius = size.maxDimension * 0.78f
                 )
-                drawRect(
-                    brush = Brush.radialGradient(
-                        colors = listOf(glow.copy(alpha = 0.08f), Color.Transparent),
-                        center = Offset(size.width * 0.85f, size.height * 0.82f),
-                        radius = size.maxDimension * 0.65f
-                    )
+                val glowBrush = Brush.radialGradient(
+                    colors = listOf(glow.copy(alpha = 0.08f), Color.Transparent),
+                    center = Offset(size.width * 0.85f, size.height * 0.82f),
+                    radius = size.maxDimension * 0.65f
                 )
-                val pulseMix = pulseMixState.value
-                if (pulseMix > 0.01f) {
-                    val silenceHalo = Brush.radialGradient(
-                        colors = listOf(tint.copy(alpha = 0.42f), glow.copy(alpha = 0.16f), Color.Transparent),
-                        center = Offset(size.width * 0.5f, size.height * 0.36f),
-                        radius = size.maxDimension * 0.72f
-                    )
-                    drawRect(
-                        brush = silenceHalo,
-                        alpha = (pulseMix * (0.35f + 0.65f * breathWaveState.value)).coerceIn(0f, 1f)
-                    )
+                val silenceHalo = Brush.radialGradient(
+                    colors = listOf(tint.copy(alpha = 0.42f), glow.copy(alpha = 0.16f), Color.Transparent),
+                    center = Offset(size.width * 0.5f, size.height * 0.36f),
+                    radius = size.maxDimension * 0.72f
+                )
+                val surfaceGradient = Brush.verticalGradient(
+                    0f to surface.copy(alpha = 0.20f),
+                    0.48f to surface.copy(alpha = 0.68f),
+                    0.78f to surface.copy(alpha = 0.94f),
+                    1f to surface
+                )
+                onDrawBehind {
+                    drawRect(color = surfaceTint)
+                    drawRect(brush = tintBrush)
+                    drawRect(brush = glowBrush)
+                    val pulseMix = pulseMixState.value
+                    if (pulseMix > 0.01f) {
+                        drawRect(
+                            brush = silenceHalo,
+                            alpha = (pulseMix * (0.35f + 0.65f * breathWaveState.value)).coerceIn(0f, 1f)
+                        )
+                    }
+                    drawRect(brush = surfaceGradient)
                 }
-                drawRect(
-                    brush = Brush.verticalGradient(
-                        0f to surface.copy(alpha = 0.20f),
-                        0.48f to surface.copy(alpha = 0.68f),
-                        0.78f to surface.copy(alpha = 0.94f),
-                        1f to surface
-                    )
-                )
             }
     )
 }
@@ -1492,16 +1497,20 @@ private fun PlayerArtwork(
             animationSpec = tween(durationMillis = 500, easing = FastOutSlowInEasing),
             label = "artwork_silence_mix"
         )
-        val haloTransition = rememberInfiniteTransition(label = "artwork_silence_halo")
-        val haloWaveState = haloTransition.animateFloat(
-            initialValue = 0f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 1650, easing = FastOutSlowInEasing),
-                repeatMode = RepeatMode.Reverse
-            ),
-            label = "artwork_silence_wave"
-        )
+        val haloWaveState: State<Float> = if (silencePulseActive) {
+            val haloTransition = rememberInfiniteTransition(label = "artwork_silence_halo")
+            haloTransition.animateFloat(
+                initialValue = 0f,
+                targetValue = 1f,
+                animationSpec = infiniteRepeatable(
+                    animation = tween(durationMillis = 1650, easing = FastOutSlowInEasing),
+                    repeatMode = RepeatMode.Reverse
+                ),
+                label = "artwork_silence_wave"
+            )
+        } else {
+            remember { mutableFloatStateOf(0f) }
+        }
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -1510,33 +1519,35 @@ private fun PlayerArtwork(
                     scaleX = pulseScale
                     scaleY = pulseScale
                 }
-                .drawBehind {
+                .drawWithCache {
                     val glowColor = glowColorState.value
-                    drawCircle(
-                        brush = Brush.radialGradient(
-                            colors = listOf(
-                                glowColor.copy(alpha = if (isPlaying) 0.34f else 0.16f),
-                                glowColor.copy(alpha = if (isPlaying) 0.12f else 0.04f),
-                                Color.Transparent
-                            ),
-                            center = Offset(size.width / 2f, size.height / 2f),
-                            radius = size.maxDimension * 0.62f
-                        )
+                    val baseGlow = Brush.radialGradient(
+                        colors = listOf(
+                            glowColor.copy(alpha = if (isPlaying) 0.34f else 0.16f),
+                            glowColor.copy(alpha = if (isPlaying) 0.12f else 0.04f),
+                            Color.Transparent
+                        ),
+                        center = Offset(size.width / 2f, size.height / 2f),
+                        radius = size.maxDimension * 0.62f
                     )
-                    val haloMix = haloMixState.value
-                    if (haloMix > 0.01f) {
-                        drawCircle(
-                            brush = Brush.radialGradient(
-                                colors = listOf(
-                                    glowColor.copy(alpha = 0.45f),
-                                    glowColor.copy(alpha = 0.18f),
-                                    Color.Transparent
-                                ),
-                                center = Offset(size.width / 2f, size.height / 2f),
-                                radius = size.maxDimension * 0.68f
-                            ),
-                            alpha = (haloMix * (0.35f + 0.65f * haloWaveState.value)).coerceIn(0f, 1f)
-                        )
+                    val haloBrush = Brush.radialGradient(
+                        colors = listOf(
+                            glowColor.copy(alpha = 0.45f),
+                            glowColor.copy(alpha = 0.18f),
+                            Color.Transparent
+                        ),
+                        center = Offset(size.width / 2f, size.height / 2f),
+                        radius = size.maxDimension * 0.68f
+                    )
+                    onDrawBehind {
+                        drawCircle(brush = baseGlow)
+                        val haloMix = haloMixState.value
+                        if (haloMix > 0.01f) {
+                            drawCircle(
+                                brush = haloBrush,
+                                alpha = (haloMix * (0.35f + 0.65f * haloWaveState.value)).coerceIn(0f, 1f)
+                            )
+                        }
                     }
                 }
         )

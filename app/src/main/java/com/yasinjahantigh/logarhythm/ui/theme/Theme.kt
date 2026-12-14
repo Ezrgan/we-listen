@@ -10,7 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -20,7 +20,7 @@ import androidx.core.view.WindowCompat
 @Composable
 fun LogaRhythmTheme(
     themeMode: String = "system",
-    themeStyle: String = "album_art",
+    themeStyle: String = "preset",
     themePresetId: String = ThemePresets.DEFAULT_ID,
     customAccentColor: Color = Color(0xFFF4B266),
     customBase: String = "dark",
@@ -80,8 +80,8 @@ fun LogaRhythmTheme(
     }
 
     if (!view.isInEditMode) {
-        SideEffect {
-            val window = view.context.findActivity()?.window ?: return@SideEffect
+        LaunchedEffect(effectiveDark, view) {
+            val window = view.context.findActivity()?.window ?: return@LaunchedEffect
             WindowCompat.getInsetsController(window, view).apply {
                 isAppearanceLightStatusBars = !effectiveDark
                 isAppearanceLightNavigationBars = !effectiveDark

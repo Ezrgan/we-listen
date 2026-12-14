@@ -97,9 +97,6 @@ class PlaybackService : MediaSessionService() {
     @Inject
     lateinit var floatingLyricsManager: com.yasinjahantigh.logarhythm.feature.floating.FloatingLyricsManager
 
-    @Inject
-    lateinit var syncManager: com.yasinjahantigh.logarhythm.data.sync.SyncManager
-
     private var mediaSession: MediaSession? = null
     private var enhancer: PlaybackEnhancer? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -270,7 +267,6 @@ class PlaybackService : MediaSessionService() {
 
         updateNotificationButtons()
         com.yasinjahantigh.logarhythm.widget.MusicWidgetUpdater.requestUpdate(this)
-        syncManager.onPlaybackServiceStarted()
         scope.launch {
             combine(playerController.shuffle, playerController.repeatMode) { _, _ -> }
                 .collect { updateNotificationButtons() }
@@ -387,7 +383,6 @@ class PlaybackService : MediaSessionService() {
     }
 
     override fun onDestroy() {
-        syncManager.onPlaybackServiceDestroyed()
         floatingLyricsManager.stop()
         scope.cancel()
         livePlayer = null

@@ -66,7 +66,7 @@ data class LyricsSourcePreferences(
 /** Consolidated theme/appearance preferences to avoid separate collectors at the root composable. */
 data class ThemePreferences(
     val themeMode: String = "system",
-    val themeStyle: String = "album_art",
+    val themeStyle: String = "preset",
     val themePresetId: String = com.yasinjahantigh.logarhythm.ui.theme.ThemePresets.DEFAULT_ID,
     val customAccentColor: Long = 0xFFF4B266,
     val customBase: String = "dark",
@@ -224,7 +224,7 @@ class PreferencesManager @Inject constructor(
     }.distinctUntilChanged()
 
     val colorSource: Flow<String> = dataStore.data.map { preferences ->
-        preferences[keyColorSource] ?: "album_art"
+        preferences[keyColorSource] ?: "preset"
     }.distinctUntilChanged()
 
     suspend fun setColorSource(source: String) {
@@ -241,7 +241,7 @@ class PreferencesManager @Inject constructor(
         preferences[keyThemeStyle] ?: when (preferences[keyColorSource]) {
             "wallpaper" -> "wallpaper"
             "album_art" -> "album_art"
-            else -> "album_art"
+            else -> "preset"
         }
     }.distinctUntilChanged()
 
@@ -744,7 +744,7 @@ class PreferencesManager @Inject constructor(
                 themeStyle = prefs[keyThemeStyle] ?: when (prefs[keyColorSource]) {
                     "wallpaper" -> "wallpaper"
                     "album_art" -> "album_art"
-                    else -> "album_art"
+                    else -> "preset"
                 },
                 themePresetId = prefs[keyThemePresetId] ?: com.yasinjahantigh.logarhythm.ui.theme.ThemePresets.DEFAULT_ID,
                 customAccentColor = prefs[keyCustomAccent] ?: 0xFFF4B266,
