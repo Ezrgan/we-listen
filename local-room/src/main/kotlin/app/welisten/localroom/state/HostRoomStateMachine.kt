@@ -202,6 +202,11 @@ class HostRoomStateMachine(
         if (playbackValue?.queueItemId == itemId) {
             playbackValue = null
         }
+        if (queue.none { it.track.sha256 == removed.track.sha256 } &&
+            playbackValue?.trackHash != removed.track.sha256
+        ) {
+            readyByTrack.remove(removed.track.sha256)
+        }
         return RoomResult.Success(removed)
     }
 

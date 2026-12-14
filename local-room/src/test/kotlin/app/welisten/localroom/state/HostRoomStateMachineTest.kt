@@ -361,6 +361,21 @@ class HostRoomStateMachineTest {
     }
 
     @Test
+    fun `removing a track clears its ready state`() {
+        addClient()
+        val item = addTrack()
+        val trackHash = machine.queueSnapshot.single().track.sha256
+        machine.markTrackReady(CLIENT_ID, trackHash)
+        machine.markTrackReady(HOST_ID, trackHash)
+        assertTrue(machine.isTrackReadyForEveryone(trackHash))
+
+        assertTrue(machine.removeFromQueue(HOST_ID, item) is RoomResult.Success)
+
+        assertTrue(machine.readyMembersFor(trackHash).isEmpty())
+        assertFalse(machine.readyMembersByTrack.containsKey(trackHash))
+    }
+
+    @Test
     fun `host leaving closes the room`() {
         addClient()
         assertTrue(machine.leave(HOST_ID) is RoomResult.Success)
