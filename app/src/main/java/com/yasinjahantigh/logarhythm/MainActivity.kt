@@ -64,18 +64,6 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var librarySync: LibrarySync
 
-    @Inject
-    lateinit var updateManager: UpdateManager
-
-    @Inject
-    lateinit var installReporter: InstallReporter
-
-    @Inject
-    lateinit var appLogBuffer: AppLogBuffer
-
-    @Inject
-    lateinit var diagnosticSnapshotCollector: DiagnosticSnapshotCollector
-
     override fun onStart() {
         super.onStart()
         librarySync.onForeground()
@@ -142,46 +130,8 @@ class MainActivity : ComponentActivity() {
             val isOnboardingCompleted by preferencesManager.isOnboardingCompleted.collectAsStateWithLifecycle(
                 initialValue = onboardingBootstrap
             )
-            val privacyConsentAnswered by preferencesManager.privacyConsentAnswered.collectAsStateWithLifecycle(
-                initialValue = true
-            )
             val currentTrack by playerController.currentTrack.collectAsStateWithLifecycle()
-            val updateState by updateManager.state.collectAsStateWithLifecycle()
             val scope = rememberCoroutineScope()
-            val context = LocalContext.current
-            val lifecycleOwner = LocalLifecycleOwner.current
-            var showShakeReportSheet by remember { mutableStateOf(false) }
-
-            DisposableEffect(lifecycleOwner, isOnboardingCompleted) {
-                if (!isOnboardingCompleted) return@DisposableEffect onDispose {}
-                val detector = ShakeDetector(context) {
-                    if (!showShakeReportSheet) {
-                        appLogBuffer.log("UI", "Shake bug report triggered")
-                        showShakeReportSheet = true
-                    }
-                }
-                val observer = LifecycleEventObserver { _, event ->
-                    when (event) {
-                        Lifecycle.Event.ON_RESUME -> detector.start()
-                        Lifecycle.Event.ON_PAUSE -> detector.stop()
-                        else -> Unit
-                    }
-                }
-                lifecycleOwner.lifecycle.addObserver(observer)
-                if (lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-                    detector.start()
-                }
-                onDispose {
-                    detector.stop()
-                    lifecycleOwner.lifecycle.removeObserver(observer)
-                }
-            }
-
-            LaunchedEffect(Unit) {
-                updateManager.messages.collect { message ->
-                    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-                }
-            }
 
             var seedArtworkColor by remember { mutableStateOf<Color?>(null) }
 
@@ -257,59 +207,6 @@ class MainActivity : ComponentActivity() {
                                 )
                             }
                         }
-                    }
-                }
-                if (isOnboardingCompleted) {
-                    UpdateDialogHost(
-                        state = updateState,
-                        installedVersion = updateManager.installedVersion,
-                        onDownload = updateManager::download,
-                        onDismiss = updateManager::dismiss
-                    )
-                    if (!privacyConsentAnswered) {
-                        PrivacyConsentSheet(
-                            onConfirm = { crashEnabled, weeklyEnabled ->
-                                scope.launch {
-                                    preferencesManager.setPrivacyConsent(crashEnabled, weeklyEnabled)
-                                }
-                            }
-                        )
-                    }
-                    var showDiagnosticLogViewer by remember { mutableStateOf(false) }
-                    if (showShakeReportSheet) {
-                        ShakeBugReportSheet(
-                            recentLogsCount = appLogBuffer.lineCount(),
-                            onSubmit = { category, description, contact, includeLogs ->
-                                val stateSnapshot = if (includeLogs) {
-                                    runCatching { diagnosticSnapshotCollector.collectStateSnapshot() }.getOrDefault("")
-                                } else ""
-                                val payloadLogs = if (includeLogs) {
-                                    diagnosticSnapshotCollector.buildReportLogsPayload(includeLogs = true)
-                                } else ""
-                                installReporter.sendUserReport(
-                                    category = category,
-                                    description = description,
-                                    contact = contact,
-                                    recentLogs = payloadLogs,
-                                    deviceSnapshot = stateSnapshot
-                                )
-                            },
-                            onOpenLogViewer = {
-                                showShakeReportSheet = false
-                                showDiagnosticLogViewer = true
-                            },
-                            onDismiss = { showShakeReportSheet = false }
-                        )
-                    }
-                    if (showDiagnosticLogViewer) {
-                        com.yasinjahantigh.logarhythm.feature.settings.DiagnosticLogViewerSheet(
-                            lineCountProvider = { appLogBuffer.lineCount() },
-                            sizeBytesProvider = { appLogBuffer.totalLogSizeBytes() },
-                            reportLoader = { diagnosticSnapshotCollector.buildFullDiagnosticReport() },
-                            onShareFile = { title -> diagnosticSnapshotCollector.shareFullDiagnosticLogFile(title) },
-                            onClearLogs = { appLogBuffer.clearLogs() },
-                            onDismiss = { showDiagnosticLogViewer = false }
-                        )
                     }
                 }
             }
