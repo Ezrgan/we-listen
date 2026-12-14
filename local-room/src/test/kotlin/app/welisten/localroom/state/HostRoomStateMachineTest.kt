@@ -242,6 +242,20 @@ class HostRoomStateMachineTest {
     }
 
     @Test
+    fun `play while already playing is a no-op`() {
+        addTrack()
+        val started = machine.play(HOST_ID).valueOrNull()
+        requireNotNull(started)
+
+        clock.advance(500L)
+        val again = machine.play(HOST_ID).valueOrNull()
+
+        assertEquals(started, again)
+        assertEquals(1, machine.playbackSeq)
+        assertEquals(started.anchorHostMs, again?.anchorHostMs)
+    }
+
+    @Test
     fun `play resumes a paused current track and can target an explicit item`() {
         addClient()
         val first = addTrack(seed = 1)

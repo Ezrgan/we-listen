@@ -278,6 +278,13 @@ class HostRoomStateMachine(
 
             else -> queue.first()
         }
+        // Reproducir sin pista explícita sobre algo que ya suena es un no-op:
+        // no se reinicia la pista ni se incrementa la secuencia.
+        if (queueItemId == null && current != null && current.isPlaying &&
+            current.queueItemId == item.itemId
+        ) {
+            return RoomResult.Success(current)
+        }
         val resumeCurrent = queueItemId == null && current != null &&
             current.queueItemId == item.itemId && !current.isPlaying
         val startPosition = if (resumeCurrent) current.positionMs else clampPosition(positionMs, item)
