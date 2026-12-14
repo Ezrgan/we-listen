@@ -139,7 +139,12 @@ android {
       isMinifyEnabled = true
       isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+      // We Listen! release builds are signed with the release keystore when available.
+      // For local QA on low-end devices (Galaxy A12) without production secrets, fall back
+      // to the standard debug keystore so R8/shrinker performance can be measured directly.
       signingConfig = signingConfigs.findByName("release")
+        ?: signingConfigs.findByName("debugConfig")
+        ?: signingConfigs.getByName("debug")
     }
     debug {
       applicationIdSuffix = ".debug"
