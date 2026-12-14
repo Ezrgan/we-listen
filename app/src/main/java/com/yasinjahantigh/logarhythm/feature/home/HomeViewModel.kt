@@ -25,12 +25,7 @@ import com.yasinjahantigh.logarhythm.domain.repository.PlaylistRepository
 import com.yasinjahantigh.logarhythm.domain.repository.StatsRepository
 import com.yasinjahantigh.logarhythm.domain.repository.TrackRepository
 import com.yasinjahantigh.logarhythm.domain.session.ListeningSessionPlanner
-import com.yasinjahantigh.logarhythm.data.sync.SyncManager
-import com.yasinjahantigh.logarhythm.domain.sync.SyncJamRole
-import com.yasinjahantigh.logarhythm.domain.sync.SyncJamSession
-import com.yasinjahantigh.logarhythm.domain.sync.SyncTrackMatcher
 import com.yasinjahantigh.logarhythm.domain.taste.TasteProfile
-import com.yasinjahantigh.logarhythm.feature.sync.PeerListeningItem
 import com.yasinjahantigh.logarhythm.playback.PlayerController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
@@ -62,69 +57,8 @@ class HomeViewModel @Inject constructor(
     private val preferencesManager: PreferencesManager,
     private val artistFollowRepository: ArtistFollowRepository,
     private val releaseRadarNotifications: ReleaseRadarNotifications,
-    private val artistPhotoRepository: ArtistPhotoRepository,
-    private val syncManager: SyncManager
+    private val artistPhotoRepository: ArtistPhotoRepository
 ) : ViewModel() {
-
-    val activePeerListening: StateFlow<PeerListeningItem?> = combine(
-        syncManager.state,
-        preferencesManager.syncPreferences,
-        trackRepository.getAllTracks()
-    ) { runtime, prefs, localTracks ->
-        if (!prefs.isPaired) return@combine null
-        val selfId = syncManager.deviceId
-        val peers = runtime.room?.devices?.filter { it.deviceId != selfId }.orEmpty()
-        val bestPeer = peers.firstOrNull { peer -> peer.listeningState?.let { it.isRecent() && it.isPlaying } == true }
-            ?: peers.firstOrNull { it.listeningState?.isRecent() == true }
-            ?: return@combine null
-        val ls = bestPeer.listeningState ?: return@combine null
-        val match = SyncTrackMatcher.buildIndex(localTracks, runtime.scannedFolderFiles).match(ls.artist, ls.title)
-        PeerListeningItem(
-            deviceId = bestPeer.deviceId,
-            deviceName = bestPeer.deviceName,
-            platform = bestPeer.platform,
-            listening = ls,
-            matchedLocalTrackId = match.localTrackId,
-            matchedFolderName = match.folderName
-        )
-    }.flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
-
-    val activeLiveJam: StateFlow<SyncJamSession?> = syncManager.state
-        .map { it.activeJam }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
-
-    val liveJamRole: StateFlow<SyncJamRole> = syncManager.state
-        .map { it.jamRole }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SyncJamRole.NONE)
-
-    fun listenAlongToPeer(peer: PeerListeningItem) {
-        viewModelScope.launch {
-            syncManager.listenAlong(peer.listening, peer.matchedLocalTrackId)
-        }
-    }
-
-    fun handoffFromPeer(peer: PeerListeningItem) {
-        viewModelScope.launch {
-            syncManager.handoffFromPeer(peer.deviceId, peer.listening, peer.matchedLocalTrackId)
-        }
-    }
-
-    fun sendPeerCommand(peer: PeerListeningItem, command: String) {
-        viewModelScope.launch {
-            syncManager.sendDeviceCommand(peer.deviceId, command)
-        }
-    }
-
-    fun openRemotePlayer(peer: PeerListeningItem) {
-        syncManager.selectRemoteDevice(peer.deviceId)
-    }
-
-    fun joinLiveJam() {
-        viewModelScope.launch {
-            syncManager.joinLiveJam()
-        }
-    }
 
     val followedArtists: StateFlow<List<FollowedArtistEntity>> = artistFollowRepository.observeFollowed()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
