@@ -317,7 +317,7 @@ class AudioTrimmerEngine @Inject constructor(
     ): TrimResult {
         val baseTitle = DownloadTitleParser.sanitizeFileName("${track.title}_clip").ifBlank { "trimmed" }
         val displayName = "${baseTitle}_${System.currentTimeMillis() % 10_000}.$ext"
-        val relPath = if (asRingtone) Environment.DIRECTORY_RINGTONES else "${Environment.DIRECTORY_MUSIC}/LogaRhythm"
+        val relPath = if (asRingtone) Environment.DIRECTORY_RINGTONES else "${Environment.DIRECTORY_MUSIC}/We Listen!"
 
         val values = ContentValues().apply {
             put(MediaStore.Audio.Media.DISPLAY_NAME, displayName)

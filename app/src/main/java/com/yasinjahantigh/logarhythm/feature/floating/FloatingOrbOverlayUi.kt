@@ -349,7 +349,7 @@ internal fun FloatingOrbContent(
             ) {
                 ArtworkImage(
                     uri = state.track?.artworkUri,
-                    fallbackKey = state.track?.title ?: "LogaRhythm",
+                    fallbackKey = state.track?.title ?: "We Listen!",
                     shape = CircleShape,
                     glyphSize = 15.sp,
                     contentDescription = stringResource(R.string.floating_lyrics_cd_orb),

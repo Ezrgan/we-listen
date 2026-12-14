@@ -263,7 +263,7 @@ class MediaStoreSaver @Inject constructor(
     }
 
     private companion object {
-        const val FOLDER = "LogaRhythm"
+        const val FOLDER = "We Listen!"
         val MIME_TYPES = mapOf(
             "mp3" to "audio/mpeg",
             "m4a" to "audio/mp4",

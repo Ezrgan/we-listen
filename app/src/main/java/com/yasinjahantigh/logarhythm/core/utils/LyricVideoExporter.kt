@@ -91,7 +91,7 @@ data class LyricVideoExportResult(
  *    with smooth fade-in / fade-out into a temporary track file.
  * 2. Renders animated 24 fps H.264 frames onto a MediaCodec input Surface via Canvas
  *    (artwork, dynamic gradient glow, title/artist, real-time synced highlighted lyrics, progress bar).
- * 3. Muxes video + audio into a playable `.mp4`, optionally saving to `Movies/LogaRhythm` via
+ * 3. Muxes video + audio into a playable `.mp4`, optionally saving to `Movies/We Listen!` via
  *    zero-permission MediaStore (API 29+) and returning a FileProvider URI for instant sharing.
  */
 object LyricVideoExporter {
@@ -1063,7 +1063,7 @@ object LyricVideoExporter {
                 typeface = boldTf
                 textAlign = Paint.Align.CENTER
             }
-            canvas.drawText("لوگاریتم · LogaRhythm", w / 2f, h - (if (isStory) 48f else 28f), brandPaint)
+            canvas.drawText("We Listen!", w / 2f, h - (if (isStory) 48f else 28f), brandPaint)
             canvas.restore()
         }
 
@@ -1140,14 +1140,14 @@ object LyricVideoExporter {
             canvas.drawRoundRect(RectF(left, top, left + barWidth, top + bh), barWidth / 2f, barWidth / 2f, barPaint)
         }
 
-        // Bilingual brand title: "لوگاریتم · LogaRhythm"
+        // Brand title: "We Listen!"
         val brandPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = scaleAlpha(palette.primaryText, masterAlpha)
             textSize = if (isStory) 48f else 38f
             typeface = boldTf
             textAlign = Paint.Align.CENTER
         }
-        canvas.drawText("لوگاریتم  ·  LogaRhythm", cx, cy + 44f, brandPaint)
+        canvas.drawText("We Listen!", cx, cy + 44f, brandPaint)
 
         // Expanding accent line
         val lineReveal = LyricVideoMotion.easeOutCubic(((outroProgress - 0.16f) / 0.30f).coerceIn(0f, 1f))
@@ -1282,12 +1282,12 @@ object LyricVideoExporter {
 
     private fun saveVideoToMediaStore(context: Context, mp4File: File, track: Track): Uri? {
         val safeTitle = track.title.replace(Regex("""[^\p{L}\p{N}\s_-]"""), "").trim().take(36).ifBlank { "Clip" }
-        val fileName = "${safeTitle}_LogaRhythm_${System.currentTimeMillis()}.mp4"
+        val fileName = "${safeTitle}_WeListen_${System.currentTimeMillis()}.mp4"
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val values = ContentValues().apply {
                 put(MediaStore.Video.Media.DISPLAY_NAME, fileName)
                 put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
-                put(MediaStore.Video.Media.RELATIVE_PATH, "${Environment.DIRECTORY_MOVIES}/LogaRhythm")
+                put(MediaStore.Video.Media.RELATIVE_PATH, "${Environment.DIRECTORY_MOVIES}/We Listen!")
                 put(MediaStore.Video.Media.IS_PENDING, 1)
             }
             val resolver = context.contentResolver
@@ -1307,7 +1307,7 @@ object LyricVideoExporter {
         } else {
             val moviesDir = File(
                 Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES),
-                "LogaRhythm"
+                "We Listen!"
             ).apply { mkdirs() }
             val dest = File(moviesDir, fileName)
             runCatching {

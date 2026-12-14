@@ -1059,11 +1059,11 @@
     <string name="fg_privacy_title">مدیریت پوشه‌ها، فونت دلخواه و حالت خصوصی</string>
     <string name="fg_privacy_desc">ثبت آمار را موقتاً متوقف کنید، پوشه‌های مجاز کتابخانه را انتخاب کنید و فونت فارسی/انگلیسی و تم را شخصی‌سازی کنید.</string>
     <string name="fg_privacy_where">تنظیمات ← کتابخانه و اسکن / پخش / ظاهر و پوسته</string>
-    <string name="fg_desktop_title">نسخه دسکتاپ لوگاریتم (ویندوز و لینوکس)</string>
+    <string name="fg_desktop_title">نسخه دسکتاپ We Listen! (ویندوز و لینوکس)</string>
     <string name="fg_desktop_desc">کامپیوتر خود را وصل کنید و از لایو جم، کنترل از راه دور، مینی‌پلیر شناور، کارائوکه تمام‌صفحه، دانلودر داخلی و تاریخچه مشترک استفاده کنید.</string>
     <string name="fg_desktop_where">گیتهاب (Releases) · صفحه سینک ← نمایش QR / اسکن QR</string>
-    <string name="desktop_promo_title">نسخه دسکتاپ لوگاریتم هم آماده است!</string>
-    <string name="desktop_promo_body">از لوگاریتم روی ویندوز و لینوکس با قابلیت‌های لایو جم، کنترل از راه دور، مینی‌پلیر شناور و لیریک کارائوکه استفاده کنید.\n\nآدرس دانلود از گیتهاب:\nhttps://github.com/Yasinjahantigh/We Listen!-Android/releases/latest</string>
+    <string name="desktop_promo_title">نسخه دسکتاپ We Listen! هم آماده است!</string>
+    <string name="desktop_promo_body">از We Listen! روی ویندوز و لینوکس با قابلیت‌های لایو جم، کنترل از راه دور، مینی‌پلیر شناور و لیریک کارائوکه استفاده کنید.\n\nآدرس دانلود از گیتهاب:\nhttps://github.com/Yasinjahantigh/We Listen!-Android/releases/latest</string>
     <string name="desktop_promo_open_github">دانلود از گیتهاب</string>
     <string name="desktop_promo_later">بعداً</string>
     <string name="desktop_promo_dont_show">دیگه نشون نده</string>
@@ -1319,7 +1319,7 @@
     <string name="playlists_search_hint">جستجوی پلی‌لیست…</string>
     <string name="playlists_pinned_header">سنجاق‌شده</string>
     <!-- Privacy, Telemetry, Bug Report, Suggestions, Licenses & Myket Updates -->
-    <string name="privacy_consent_title">کمک به بهبود لوگاریتم</string>
+    <string name="privacy_consent_title">کمک به بهبود We Listen!</string>
     <string name="privacy_consent_subtitle">انتخاب کنید چه گزارش‌های ناشناسی برای بهبود برنامه ارسال شود.</string>
     <string name="privacy_consent_shake_tip">نکته: هر زمان گوشی را تکان دهید می‌توانید باگ یا پیشنهاد خود را ارسال کنید.</string>
     <string name="privacy_consent_crash_title">گزارش خطا و کرش</string>
@@ -1356,7 +1356,7 @@
     <string name="suggestions_cat_design">طراحی</string>
     <string name="suggestions_cat_player">پخش‌کننده</string>
     <string name="suggestions_cat_download">دانلود</string>
-    <string name="suggestions_dialog_subtitle">ایده‌ای برای بهتر شدن لوگاریتم دارید؟ برای ما بنویسید.</string>
+    <string name="suggestions_dialog_subtitle">ایده‌ای برای بهتر شدن We Listen! دارید؟ برای ما بنویسید.</string>
     <string name="suggestions_input_label">پیشنهاد شما</string>
     <string name="suggestions_input_hint">ایده خود را بنویسید…</string>
     <string name="suggestions_sent_toast">پیشنهاد شما ارسال شد. سپاس!</string>
@@ -1467,7 +1467,7 @@
     <string name="floating_lyrics_permission_grant">باز کردن تنظیمات</string>
     <string name="floating_lyrics_cd_orb">دایره شناور کنترل پخش</string>
     <string name="floating_lyrics_cd_toggle_lyrics">نمایش یا مخفی‌کردن متن شناور</string>
-    <string name="floating_lyrics_cd_open_app">باز کردن لوگاریتم</string>
+    <string name="floating_lyrics_cd_open_app">باز کردن We Listen!</string>
     <string name="floating_lyrics_cd_close">بستن حالت شناور</string>
     <string name="settings_floating_lyrics_group">حالت شناور</string>
     <string name="settings_floating_lyrics_title">دایره شناور و متن روی صفحه</string>
@@ -1521,7 +1521,7 @@
     <string name="sync_toggle_live_subtitle">به‌روزرسانی خودکار وضعیت گوش دادن در پس‌زمینه اجرای برنامه</string>
     <string name="sync_keepalive_channel_name">کنترل از راه دور پس‌زمینه</string>
     <string name="sync_keepalive_channel_desc">کنترل پخش از سایر دستگاه‌ها را در پس‌زمینه فعال نگه می‌دارد</string>
-    <string name="sync_keepalive_notif_title">همگام‌سازی پس‌زمینه لوگاریتم</string>
+    <string name="sync_keepalive_notif_title">همگام‌سازی پس‌زمینه We Listen!</string>
     <string name="sync_keepalive_notif_desc">آماده دریافت فرمان‌های پخش و Jam</string>
     <string name="sync_toggle_keepalive_title">کنترل از راه دور در پس‌زمینه (اختیاری)</string>
     <string name="sync_toggle_keepalive_subtitle">اجازه به ویندوز برای کنترل یا شروع پخش حتی هنگام توقف موسیقی (محدودیت ۶ ساعته در اندروید ۱۵ به بعد)</string>
@@ -1575,7 +1575,7 @@
     <string name="sync_qr_expires_in">اعتبار تا %1$s دیگر</string>
     <string name="sync_copy_code">کپی کد</string>
     <string name="sync_share_invite">اشتراک‌گذاری</string>
-    <string name="sync_share_invite_message">با کد %1$s یا این لینک به اتاق همگام‌سازی لوگاریتم من وصل شو: %2$s</string>
+    <string name="sync_share_invite_message">با کد %1$s یا این لینک به اتاق همگام‌سازی We Listen! من وصل شو: %2$s</string>
     <string name="sync_generate_new_code">کد جدید</string>
     <string name="sync_join_dialog_title">پیوستن به همگام‌سازی</string>
     <string name="sync_join_dialog_hint">کد ۸ کاراکتری یا لینک logarhythm://sync را وارد کنید.</string>
@@ -1736,7 +1736,7 @@
     <string name="web_browser_chip_persian">دانلود آهنگ فارسی</string>
     <string name="web_browser_chip_mp3_320">کیفیت ۳۲۰</string>
     <string name="web_browser_view_downloads">صف دانلود (%1$d)</string>
-    <string name="web_browser_download_queued">به صف دانلود لوگاریتم اضافه شد</string>
+    <string name="web_browser_download_queued">به صف دانلود We Listen! اضافه شد</string>
     <string name="web_browser_not_audio_file">در این بخش فقط فایل‌های صوتی مستقیم (MP3/M4A/FLAC) دانلود می‌شوند</string>
     <string name="web_browser_audio_found">%1$d لینک صوتی در این صفحه پیدا شد</string>
     <string name="web_browser_confirm_title">شروع دانلود فایل صوتی؟</string>
@@ -1767,7 +1767,7 @@
     <string name="sync_controlling_remote">در حال کنترل %1$s</string>
     <string name="sync_open_remote_player">باز کردن پلیر</string>
     <string name="sync_back_to_this_phone">همین گوشی</string>
-    <string name="sync_remote_devices_header">دستگاه‌های متصل لوگاریتم</string>
+    <string name="sync_remote_devices_header">دستگاه‌های متصل We Listen!</string>
     <string name="sync_auto_download_jam_next">دانلود خودکار آهنگ‌های بعدی جم در پس‌زمینه</string>
 
     <!-- تأییدیه‌ها، بازگردانی و پیام‌های خطا -->

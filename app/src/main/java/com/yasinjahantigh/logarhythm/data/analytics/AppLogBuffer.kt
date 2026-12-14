@@ -239,7 +239,7 @@ class AppLogBuffer @Inject constructor() {
 
         val sb = StringBuilder(16_384)
         sb.appendLine("============================================================")
-        sb.appendLine("LogaRhythm Diagnostic Log Report")
+        sb.appendLine("We Listen! Diagnostic Log Report")
         sb.appendLine("============================================================")
         sb.appendLine("Exported At    : $exportedAt")
         sb.appendLine("App Version    : ${BuildConfig.VERSION_NAME} (code ${BuildConfig.VERSION_CODE})")
@@ -285,7 +285,7 @@ class AppLogBuffer @Inject constructor() {
         val dir = File(context.cacheDir, "logs").apply { mkdirs() }
         dir.listFiles()?.sortedByDescending { it.lastModified() }?.drop(4)?.forEach { it.delete() }
         val fileStamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
-        val outFile = File(dir, "logarhythm-diagnostics-$fileStamp.log")
+        val outFile = File(dir, "welisten-diagnostics-$fileStamp.log")
         outFile.writeText(content, Charsets.UTF_8)
         return FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", outFile)
     }
@@ -299,7 +299,7 @@ class AppLogBuffer @Inject constructor() {
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_STREAM, uri)
-            putExtra(Intent.EXTRA_SUBJECT, "LogaRhythm Diagnostics (${BuildConfig.VERSION_NAME})")
+            putExtra(Intent.EXTRA_SUBJECT, "We Listen! Diagnostics (${BuildConfig.VERSION_NAME})")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         context.startActivity(Intent.createChooser(intent, chooserTitle))

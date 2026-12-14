@@ -977,7 +977,7 @@ object ShareCardGenerator {
             typeface = boldTf
             textAlign = Paint.Align.CENTER
         }
-        canvas.drawText("LOGARHYTHM · لوگاریتم", w / 2f, h - 46f, paint)
+        canvas.drawText("WE LISTEN!", w / 2f, h - 46f, paint)
     }
 
     private fun buildTextLayout(

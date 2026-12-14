@@ -925,7 +925,7 @@ class DownloadViewModel @Inject constructor(
             artworkUri = uri,
             sourceType = SourceType.LOCAL,
             uri = uri,
-            folder = "LogaRhythm"
+            folder = "We Listen!"
         )
         playerController.play(listOf(track), 0)
     }
