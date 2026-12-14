@@ -15,7 +15,7 @@
 
     <!-- Library -->
     <string name="permission_audio_title">Audio Permission Required</string>
-    <string name="permission_audio_desc">LogaRhythm needs access to audio files to organize and play your local music.</string>
+    <string name="permission_audio_desc">We Listen! needs access to audio files to organize and play your local music.</string>
     <string name="permission_grant_button">Grant Permission</string>
     <string name="permission_open_settings">Open Settings</string>
     <string name="library_empty_title">No music found</string>
@@ -246,7 +246,7 @@
     <string name="theme_studio_title">Theme Studio</string>
     <string name="theme_presets_title">Presets</string>
     <string name="theme_preset_default">Ink &amp; Ember</string>
-    <string name="theme_preset_default_desc">The original warm LogaRhythm palette</string>
+    <string name="theme_preset_default_desc">The original warm We Listen! palette</string>
     <string name="theme_preset_oled">OLED Black</string>
     <string name="theme_preset_oled_desc">True black surfaces, made for OLED</string>
     <string name="theme_preset_album_art">Album Art</string>
@@ -296,7 +296,7 @@
     <!-- Onboarding -->
     <string name="no_track_playing">Not Playing</string>
 
-    <string name="onboarding_welcome_title">Welcome to LogaRhythm</string>
+    <string name="onboarding_welcome_title">Welcome to We Listen!</string>
     <string name="onboarding_welcome_subtitle">A modern, offline music experience designed for your personal collection.</string>
     <string name="onboarding_feature_offline_title">100% Offline &amp; Private</string>
     <string name="onboarding_feature_offline_desc">Your music stays strictly on your device with zero tracking.</string>
@@ -371,8 +371,8 @@
     <string name="dialog_delete_lyrics_confirm">Are you sure you want to remove lyrics for \"%1$s\"?</string>
     <string name="lyrics_delete_failed">Could not remove the lyrics. Please try again.</string>
     <string name="lyrics_reset_failed">Could not reset lyrics to the default source.</string>
-    <string name="lyrics_hidden_in_app">Lyrics hidden in LogaRhythm. A copy may still be stored inside the audio file.</string>
-    <string name="lyrics_deleted">Lyrics removed from LogaRhythm and from the audio file</string>
+    <string name="lyrics_hidden_in_app">Lyrics hidden in We Listen!. A copy may still be stored inside the audio file.</string>
+    <string name="lyrics_deleted">Lyrics removed from We Listen! and from the audio file</string>
     <string name="action_paste_lyrics">Paste from Clipboard</string>
     <string name="clipboard_empty">Clipboard is empty</string>
     <string name="action_export_lrc">Export .lrc File</string>
@@ -413,7 +413,7 @@
     <string name="home_right_now_evening">Your evening</string>
     <string name="home_right_now_night">Your night</string>
     <string name="home_right_now_habit">Songs you reach for at this hour</string>
-    <string name="home_right_now_mood">A gentle start while LogaRhythm learns your rhythm</string>
+    <string name="home_right_now_mood">A gentle start while We Listen! learns your rhythm</string>
     <string name="home_right_now_play">Play</string>
     <string name="home_on_repeat">On repeat</string>
     <string name="home_because_played">Because you played %1$s</string>
@@ -469,8 +469,8 @@
     <string name="lyrics_plain_badge">Plain Text</string>
     <string name="track_delete_failed">Could not delete the audio file. Check access and try again.</string>
     <string name="lyrics_embedded_success">Lyrics saved inside the audio file</string>
-    <string name="lyrics_cached_only">Lyrics saved in LogaRhythm, but this file\'s format cannot hold embedded lyrics (supported: MP3, FLAC, M4A, OGG, Opus).</string>
-    <string name="lyrics_embed_failed">Lyrics could not be written into the file. They remain available in LogaRhythm when cached.</string>
+    <string name="lyrics_cached_only">Lyrics saved in We Listen!, but this file\'s format cannot hold embedded lyrics (supported: MP3, FLAC, M4A, OGG, Opus).</string>
+    <string name="lyrics_embed_failed">Lyrics could not be written into the file. They remain available in We Listen! when cached.</string>
     <string name="saving">Saving…</string>
     <string name="track_metadata_write_failed">Could not update the audio file. Tags can be edited in MP3, FLAC, M4A, OGG and Opus files, and Android must allow write access.</string>
     <string name="lyrics_source_embedded">Embedded (ID3)</string>
@@ -490,7 +490,7 @@
     <string name="player_action_speed">Speed</string>
     <string name="home_jump_back_in">Jump back in</string>
     <string name="lyrics_remove_in_app">Remove wrong lyrics</string>
-    <string name="lyrics_remove_in_app_hint">Hides them in LogaRhythm right away. Your audio file is not touched, and you can search for or paste the correct lyrics afterwards.</string>
+    <string name="lyrics_remove_in_app_hint">Hides them in We Listen! right away. Your audio file is not touched, and you can search for or paste the correct lyrics afterwards.</string>
     <string name="lyrics_remove_everywhere">Also remove from the audio file</string>
     <string name="settings_category_lyrics">Lyrics</string>
     <string name="queue_played">Played</string>
@@ -645,7 +645,7 @@
     <string name="download_saved_without_tags">Saved without tags (WebM/Opus is not editable)</string>
     <string name="download_tag_write_failed">Saved, but tags could not be written</string>
     <string name="download_fallback_notice">YouTube failed; the SoundCloud version was downloaded.</string>
-    <string name="download_saved_message">\"%1$s\" saved to Music/LogaRhythm</string>
+    <string name="download_saved_message">\"%1$s\" saved to Music/We Listen!</string>
     <string name="download_error_network_title">Could not connect</string>
     <string name="download_error_network_message">Connection failed. A VPN is required for downloading from YouTube, Deezer &amp; Radio Javan—turn on your VPN and retry.</string>
     <string name="download_error_content">This song could not be downloaded.</string>
@@ -657,7 +657,7 @@
     <string name="download_settings_title">Download settings</string>
     <string name="download_settings_audio_title">Audio</string>
     <string name="download_settings_audio_value">Original quality, no re-encoding</string>
-    <string name="download_settings_audio_desc">The song keeps the source audio; LogaRhythm adds cover art and tags.</string>
+    <string name="download_settings_audio_desc">The song keeps the source audio; We Listen! adds cover art and tags.</string>
     <string name="download_settings_update_ytdlp">Update yt-dlp</string>
     <string name="download_settings_version">Version: %1$s</string>
     <string name="download_settings_version_unknown">Unknown</string>
@@ -667,7 +667,7 @@
     <string name="download_settings_update_failed">Update failed</string>
     <string name="download_settings_rollback">The new version did not work; the previous one was restored.</string>
     <string name="download_settings_save_location">Save location</string>
-    <string name="download_settings_save_location_value">Music/LogaRhythm</string>
+    <string name="download_settings_save_location_value">Music/We Listen!</string>
     <string name="download_settings_save_location_desc">Files are added to your music library.</string>
     <string name="download_settings_cookies_title">YouTube cookies (optional)</string>
     <string name="download_settings_cookies_desc">For age-restricted or sign-in-only videos. The file stays private on this device.</string>
@@ -685,7 +685,7 @@
     <string name="download_cookies_help_step_3">3. Export the cookies file for youtube.com.</string>
     <string name="download_cookies_help_step_4">4. Copy the file to your phone (or download it there).</string>
     <string name="download_cookies_help_step_5">5. Tap Import cookies here and choose the file. If sign-in errors return later, export a fresh file and import it again.</string>
-    <string name="download_cookies_help_note">This file works like a password. Keep it private and remove it from LogaRhythm when you no longer need it.</string>
+    <string name="download_cookies_help_note">This file works like a password. Keep it private and remove it from We Listen! when you no longer need it.</string>
     <string name="download_cookies_help_done">Got it</string>
     <string name="download_network_retrying">No connection. Waiting to retry…</string>
     <string name="download_notification_channel">Downloads</string>
@@ -995,11 +995,11 @@
     <string name="theme_font_custom_remove">Remove</string>
     <string name="theme_font_import_success">Imported font: %1$s</string>
     <string name="theme_font_import_failed">Could not load this font file. Choose a valid .ttf or .otf file.</string>
-    <string name="feature_guide_banner_title">Discover LogaRhythm Power Features</string>
+    <string name="feature_guide_banner_title">Discover We Listen! Power Features</string>
     <string name="feature_guide_banner_desc">Device sync, Live Jam, floating lyrics, Story Clips &amp; more</string>
     <string name="feature_guide_banner_cta">Explore</string>
     <string name="feature_guide_title">Features Guide</string>
-    <string name="feature_guide_subtitle">Everything built into LogaRhythm and where to find it</string>
+    <string name="feature_guide_subtitle">Everything built into We Listen! and where to find it</string>
     <string name="feature_guide_settings_desc">Explore built-in tools, audio DSP &amp; shortcuts</string>
     <string name="fg_sync_title">Multi-Device Sync &amp; Continue Here</string>
     <string name="fg_sync_desc">Pair up to 6 devices with a QR code or an 8-character code — no account, and no audio files leave your devices. Control another device from here, take over with Continue Here at the exact position, or compare libraries and download what is missing.</string>
@@ -1011,7 +1011,7 @@
     <string name="fg_account_desc">Optional account with no password: a recovery code (LG-XXXX-XXXX-XXXX) keeps playlists, favorites, stats and Mood/Vibe tags in sync. Choose what to share, or point the app at your own server.</string>
     <string name="fg_account_where">Settings → Account · Sync screen → Settings</string>
     <string name="fg_endless_title">Smart Radio &amp; Endless Queue</string>
-    <string name="fg_endless_desc">Never hit a dead end — when your queue is about to finish, LogaRhythm automatically queues matching tracks from your library.</string>
+    <string name="fg_endless_desc">Never hit a dead end — when your queue is about to finish, We Listen! automatically queues matching tracks from your library.</string>
     <string name="fg_endless_where">Player Menu (⋮) → Start radio from this song · Home → Quick picks</string>
     <string name="fg_mixes_title">Smart Mixes &amp; Mood Mixes</string>
     <string name="fg_mixes_desc">Thirteen mixes built from your own library — Picked For You, Rediscover, Unplayed &amp; Fresh, No-Skip Flow and more — plus Daily Mixes and mood chips on Home.</string>
@@ -1058,15 +1058,15 @@
     <string name="fg_privacy_title">Folders, Custom Fonts &amp; Private Session</string>
     <string name="fg_privacy_desc">Pause listening history tracking, whitelist specific folders, and customize English/Persian fonts &amp; Material You themes.</string>
     <string name="fg_privacy_where">Settings → Library &amp; Scanning / Playback / Appearance</string>
-    <string name="fg_desktop_title">LogaRhythm Desktop (Windows &amp; Linux)</string>
+    <string name="fg_desktop_title">We Listen! Desktop (Windows &amp; Linux)</string>
     <string name="fg_desktop_desc">Pair your computer for Live Jam, remote control, a floating mini player, the full-screen karaoke stage, the built-in downloader and shared history.</string>
     <string name="fg_desktop_where">GitHub Releases · Sync screen → Show QR / Scan QR</string>
-    <string name="desktop_promo_title">LogaRhythm for Desktop is available!</string>
-    <string name="desktop_promo_body">Use LogaRhythm on Windows &amp; Linux with Live Jam, Remote Connect, Ambient Karaoke Lyrics, and a resizable Floating Mini Player.\n\nDownload from GitHub:\nhttps://github.com/Yasinjahantigh/LogaRhythm-Android/releases/latest</string>
+    <string name="desktop_promo_title">We Listen! for Desktop is available!</string>
+    <string name="desktop_promo_body">Use We Listen! on Windows &amp; Linux with Live Jam, Remote Connect, Ambient Karaoke Lyrics, and a resizable Floating Mini Player.\n\nDownload from GitHub:\nhttps://github.com/Yasinjahantigh/We Listen!-Android/releases/latest</string>
     <string name="desktop_promo_open_github">Open GitHub Releases</string>
     <string name="desktop_promo_later">Later</string>
     <string name="desktop_promo_dont_show">Don\'t show again</string>
-    <string name="settings_donate_daramet_title">Support LogaRhythm (Daramet)</string>
+    <string name="settings_donate_daramet_title">Support We Listen! (Daramet)</string>
     <string name="settings_donate_daramet_desc">daramet.com/yasinjahantigh</string>
     <string name="settings_donate_ton_title">Donate GRAM (TON)</string>
     <string name="settings_donate_ton_desc">Tap to copy TON wallet address</string>
@@ -1191,7 +1191,7 @@
     <string name="tip_stats_sort_share">Tip: Switch between Play Count &amp; Minutes below, or tap Share above for a custom card.</string>
     <string name="tip_tag_fixer_bg">Tip: Scanning keeps running in the background if you leave, and skips already-scanned tracks.</string>
     <string name="tip_home_radar">Tip: Tap × on any release card to hide tracks you don’t want to download.</string>
-    <string name="tip_equalizer_auto">Tip: LogaRhythm remembers separate EQ presets automatically for each headphone or Bluetooth device.</string>
+    <string name="tip_equalizer_auto">Tip: We Listen! remembers separate EQ presets automatically for each headphone or Bluetooth device.</string>
     <string name="tip_download_preview">Tip: Tap any cover to preview a song before downloading, or open the Albums filter for full albums.</string>
 
     <!-- Full Artist Discography & Catalog Filter -->
@@ -1318,7 +1318,7 @@
     <string name="playlists_search_hint">Search playlists…</string>
     <string name="playlists_pinned_header">Pinned</string>
     <!-- Privacy, Telemetry, Bug Report, Suggestions, Licenses & Myket Updates -->
-    <string name="privacy_consent_title">Help Improve LogaRhythm</string>
+    <string name="privacy_consent_title">Help Improve We Listen!</string>
     <string name="privacy_consent_subtitle">Choose what anonymous diagnostics you share with the developer.</string>
     <string name="privacy_consent_shake_tip">Tip: You can shake your phone anytime to send a bug report or feedback.</string>
     <string name="privacy_consent_crash_title">Crash &amp; error diagnostics</string>
@@ -1355,7 +1355,7 @@
     <string name="suggestions_cat_design">Design</string>
     <string name="suggestions_cat_player">Player</string>
     <string name="suggestions_cat_download">Downloads</string>
-    <string name="suggestions_dialog_subtitle">Got an idea to make LogaRhythm better? Let us know.</string>
+    <string name="suggestions_dialog_subtitle">Got an idea to make We Listen! better? Let us know.</string>
     <string name="suggestions_input_label">Your suggestion</string>
     <string name="suggestions_input_hint">Describe your idea…</string>
     <string name="suggestions_sent_toast">Suggestion sent. Thank you!</string>
@@ -1462,11 +1462,11 @@
     <string name="floating_lyrics_started_toast">Floating orb &amp; lyrics active</string>
     <string name="floating_lyrics_stopped_toast">Floating mode closed</string>
     <string name="floating_lyrics_permission_title">Display over other apps</string>
-    <string name="floating_lyrics_permission_desc">Allow LogaRhythm to float a tiny corner control orb and frameless synced lyrics over other apps while music plays.</string>
+    <string name="floating_lyrics_permission_desc">Allow We Listen! to float a tiny corner control orb and frameless synced lyrics over other apps while music plays.</string>
     <string name="floating_lyrics_permission_grant">Open Settings</string>
     <string name="floating_lyrics_cd_orb">Floating playback orb</string>
     <string name="floating_lyrics_cd_toggle_lyrics">Toggle floating lyrics</string>
-    <string name="floating_lyrics_cd_open_app">Open LogaRhythm</string>
+    <string name="floating_lyrics_cd_open_app">Open We Listen!</string>
     <string name="floating_lyrics_cd_close">Close floating mode</string>
     <string name="settings_floating_lyrics_group">Floating Mode</string>
     <string name="settings_floating_lyrics_title">Floating Orb &amp; Lyrics</string>
@@ -1520,7 +1520,7 @@
     <string name="sync_toggle_live_subtitle">Automatically refresh listening status while the app is open</string>
     <string name="sync_keepalive_channel_name">Background Remote Control</string>
     <string name="sync_keepalive_channel_desc">Keeps cross-device playback control active while no music is playing</string>
-    <string name="sync_keepalive_notif_title">LogaRhythm Background Sync</string>
+    <string name="sync_keepalive_notif_title">We Listen! Background Sync</string>
     <string name="sync_keepalive_notif_desc">Ready for remote playback &amp; Jam controls</string>
     <string name="sync_toggle_keepalive_title">Keep Remote Control Active (Opt-in)</string>
     <string name="sync_toggle_keepalive_subtitle">Allow Windows to control or start playback when no music is playing (Android 15+ caps continuous idle sync at 6h)</string>
@@ -1574,7 +1574,7 @@
     <string name="sync_qr_expires_in">Expires in %1$s</string>
     <string name="sync_copy_code">Copy Code</string>
     <string name="sync_share_invite">Share</string>
-    <string name="sync_share_invite_message">Join my LogaRhythm Sync room with code %1$s or link: %2$s</string>
+    <string name="sync_share_invite_message">Join my We Listen! Sync room with code %1$s or link: %2$s</string>
     <string name="sync_generate_new_code">New Code</string>
     <string name="sync_join_dialog_title">Join Sync Room</string>
     <string name="sync_join_dialog_hint">Enter the 8-character pairing code or paste a logarhythm://sync link.</string>
@@ -1604,7 +1604,7 @@
     <string name="sync_toast_playlists_imported">Added %1$d favorite(s) &amp; updated %2$d playlist(s)</string>
     <string name="sync_toast_listen_along_started">Playing synced track</string>
     <string name="sync_toast_listen_along_not_local">Track not on this device yet — tap Download first</string>
-    <string name="sync_toast_invalid_qr">Invalid LogaRhythm sync QR or code</string>
+    <string name="sync_toast_invalid_qr">Invalid We Listen! sync QR or code</string>
     <string name="sync_toast_qr_not_found_in_image">No QR code found in the selected image</string>
     <string name="sync_toast_scanner_unavailable">QR scanner unavailable — enter the code or pick a QR screenshot</string>
 
@@ -1677,7 +1677,7 @@
     <string name="lyric_video_rendering">Rendering lyric clip…</string>
     <string name="lyric_video_save">Save to Gallery</string>
     <string name="lyric_video_share">Share Clip</string>
-    <string name="lyric_video_saved_gallery">Lyric clip saved to Movies/LogaRhythm</string>
+    <string name="lyric_video_saved_gallery">Lyric clip saved to Movies/We Listen!</string>
     <string name="lyric_video_share_title">Share Lyric Clip</string>
     <string name="lyric_video_export_failed">Could not export lyric clip. Try a different audio file or range.</string>
 
@@ -1735,7 +1735,7 @@
     <string name="web_browser_chip_persian">Persian MP3</string>
     <string name="web_browser_chip_mp3_320">MP3 320</string>
     <string name="web_browser_view_downloads">Downloads (%1$d)</string>
-    <string name="web_browser_download_queued">Added to LogaRhythm downloads</string>
+    <string name="web_browser_download_queued">Added to We Listen! downloads</string>
     <string name="web_browser_not_audio_file">Only direct audio files (.mp3, .m4a, .flac) can be downloaded here</string>
     <string name="web_browser_audio_found">%1$d audio file(s) found on this page</string>
     <string name="web_browser_confirm_title">Download Audio File?</string>
@@ -1766,7 +1766,7 @@
     <string name="sync_controlling_remote">Controlling %1$s</string>
     <string name="sync_open_remote_player">Open Player</string>
     <string name="sync_back_to_this_phone">This Phone</string>
-    <string name="sync_remote_devices_header">Paired LogaRhythm Devices</string>
+    <string name="sync_remote_devices_header">Paired We Listen! Devices</string>
     <string name="sync_auto_download_jam_next">Auto-download next missing Jam songs</string>
 
     <!-- Confirmations, Undo & Empty/Error Polish -->
