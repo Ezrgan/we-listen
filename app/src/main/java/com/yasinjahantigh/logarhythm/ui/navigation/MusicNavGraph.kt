@@ -1,10 +1,5 @@
 package com.yasinjahantigh.logarhythm.ui.navigation
 
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
@@ -15,7 +10,6 @@ import androidx.navigation.navArgument
 import com.yasinjahantigh.logarhythm.ui.designsystem.AppMotion
 import com.yasinjahantigh.logarhythm.feature.album.AlbumDetailScreen
 import com.yasinjahantigh.logarhythm.feature.artist.ArtistDetailScreen
-import com.yasinjahantigh.logarhythm.feature.download.DownloadScreen
 import com.yasinjahantigh.logarhythm.feature.editor.TagEditorScreen
 import com.yasinjahantigh.logarhythm.feature.equalizer.EqualizerScreen
 import com.yasinjahantigh.logarhythm.feature.folder.FolderDetailScreen
@@ -38,23 +32,7 @@ fun MusicNavGraph(
     NavHost(
         navController = navController,
         startDestination = NavDestination.Home.route,
-        modifier = modifier,
-        enterTransition = {
-            fadeIn(tween(AppMotion.durationNormal, easing = AppMotion.standardEasing)) +
-                slideInHorizontally(tween(AppMotion.durationNormal, easing = AppMotion.standardEasing)) { it / 14 }
-        },
-        exitTransition = {
-            fadeOut(tween(AppMotion.durationFast, easing = AppMotion.standardEasing)) +
-                slideOutHorizontally(tween(AppMotion.durationNormal, easing = AppMotion.standardEasing)) { -it / 20 }
-        },
-        popEnterTransition = {
-            fadeIn(tween(AppMotion.durationNormal, easing = AppMotion.standardEasing)) +
-                slideInHorizontally(tween(AppMotion.durationNormal, easing = AppMotion.standardEasing)) { -it / 16 }
-        },
-        popExitTransition = {
-            fadeOut(tween(AppMotion.durationFast, easing = AppMotion.standardEasing)) +
-                slideOutHorizontally(tween(AppMotion.durationNormal, easing = AppMotion.standardEasing)) { it / 12 }
-        }
+        modifier = modifier
     ) {
         composable(NavDestination.Home.route) {
             HomeScreen(
@@ -66,9 +44,6 @@ fun MusicNavGraph(
                 },
                 onNavigateToSearch = {
                     navController.navigate(NavDestination.Search.route)
-                },
-                onNavigateToDownload = {
-                    navController.navigate(NavDestination.ROUTE_DOWNLOAD)
                 },
                 onNavigateToSettings = {
                     navController.navigate(NavDestination.Settings.route) {
@@ -94,9 +69,6 @@ fun MusicNavGraph(
                 },
                 onNavigateToTagEditor = { trackId ->
                     navController.navigate(NavDestination.createTagEditorRoute(trackId))
-                },
-                onNavigateToDownloadSearch = { query ->
-                    navController.navigate(NavDestination.createDownloadRoute(query))
                 }
             )
         }
@@ -149,31 +121,11 @@ fun MusicNavGraph(
                 },
                 onNavigateToTheme = {
                     navController.navigate(NavDestination.ROUTE_THEME)
-                },
-                onNavigateToDownload = {
-                    navController.navigate(NavDestination.ROUTE_DOWNLOAD)
                 }
             )
         }
         composable(NavDestination.ROUTE_THEME) {
             ThemeScreen(onNavigateBack = { navController.popBackStack() })
-        }
-        composable(
-            route = NavDestination.ROUTE_DOWNLOAD_WITH_ARGS,
-            arguments = listOf(
-                navArgument("query") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                }
-            )
-        ) {
-            DownloadScreen(
-                onNavigateBack = { navController.popBackStack() },
-                onNavigateToTagEditor = { trackId ->
-                    navController.navigate(NavDestination.createTagEditorRoute(trackId))
-                }
-            )
         }
         composable(NavDestination.ROUTE_LIBRARY_TOOLS) {
             LibraryToolsScreen(

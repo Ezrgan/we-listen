@@ -94,10 +94,8 @@ fun HomeScreen(
     onNavigateToLibrary: () -> Unit,
     modifier: Modifier = Modifier,
     onNavigateToSearch: () -> Unit = {},
-    onNavigateToDownload: () -> Unit = {},
     onNavigateToSettings: () -> Unit = {},
     onNavigateToTagEditor: (String) -> Unit = {},
-    onNavigateToSync: () -> Unit = {},
     onNavigateToPlaylist: (Long) -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel()
 ) {
@@ -113,20 +111,11 @@ fun HomeScreen(
     val rightNow by viewModel.rightNow.collectAsStateWithLifecycle()
     val onRepeat by viewModel.onRepeat.collectAsStateWithLifecycle()
     val becauseYouPlayed by viewModel.becauseYouPlayed.collectAsStateWithLifecycle()
-    val followedArtists by viewModel.followedArtists.collectAsStateWithLifecycle()
-    val libraryArtists by viewModel.libraryArtists.collectAsStateWithLifecycle()
-    val radarReleases by viewModel.radarReleases.collectAsStateWithLifecycle()
-    val radarUnseenCount by viewModel.radarUnseenCount.collectAsStateWithLifecycle()
-    val radarRefreshing by viewModel.radarRefreshing.collectAsStateWithLifecycle()
-    val releaseRadarEnabled by viewModel.releaseRadarEnabled.collectAsStateWithLifecycle()
     val quickPicks by viewModel.quickPicks.collectAsStateWithLifecycle()
     val quickPicksMinimized by viewModel.quickPicksMinimized.collectAsStateWithLifecycle()
     val homePlaylistsMinimized by viewModel.homePlaylistsMinimized.collectAsStateWithLifecycle()
     val homeFavoritesMinimized by viewModel.homeFavoritesMinimized.collectAsStateWithLifecycle()
     val uiVisibility by viewModel.uiVisibility.collectAsStateWithLifecycle()
-    val activePeerListening by viewModel.activePeerListening.collectAsStateWithLifecycle()
-    val activeLiveJam by viewModel.activeLiveJam.collectAsStateWithLifecycle()
-    val liveJamRole by viewModel.liveJamRole.collectAsStateWithLifecycle()
 
     var selectedTrackForMenu by remember { mutableStateOf<Track?>(null) }
     var trackForAddToPlaylist by remember { mutableStateOf<Track?>(null) }
@@ -134,7 +123,6 @@ fun HomeScreen(
     var selectedMixForDetail by remember { mutableStateOf<DailyMix?>(null) }
     var selectedMixTitleOverride by remember { mutableStateOf<String?>(null) }
     var selectedMixDescOverride by remember { mutableStateOf<String?>(null) }
-    var showFeatureGuide by remember { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -269,12 +257,6 @@ fun HomeScreen(
                             onSearchClick = onNavigateToSearch,
                             onStatsClick = if (totalTimeMs > 0L) onNavigateToStats else null,
                             modifier = Modifier.staggeredEntrance(0)
-                        )
-                    }
-
-                    item(key = "feature_guide_banner") {
-                        com.yasinjahantigh.logarhythm.ui.components.FeatureSpotlightBanner(
-                            onOpenGuide = { showFeatureGuide = true }
                         )
                     }
 
@@ -626,12 +608,6 @@ fun HomeScreen(
                     snackbarHostState.showSnackbar(context.getString(R.string.playlist_created_toast, name))
                 }
             }
-        )
-    }
-
-    if (showFeatureGuide) {
-        com.yasinjahantigh.logarhythm.ui.components.FeatureGuideSheet(
-            onDismiss = { showFeatureGuide = false }
         )
     }
 
