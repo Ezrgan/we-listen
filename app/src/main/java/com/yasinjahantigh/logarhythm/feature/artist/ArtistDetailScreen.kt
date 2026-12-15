@@ -277,8 +277,6 @@ fun ArtistDetailScreen(
         )
     }
 
-    }
-
     Scaffold(
         modifier = modifier
             .fillMaxSize()
