@@ -171,7 +171,7 @@ fun MainScreen(
                             modifier = Modifier.padding(bottom = 10.dp).navigationBarsPadding(),
                             miniPlayer = if (showMiniPlayer && currentTrack != null) {
                                 {
-                                    currentTrack.let { track ->
+                                    currentTrack?.let { track ->
                                         MiniPlayerContent(
                                             track = track, isPlaying = isPlaying, progress = miniProgress,
                                             onTogglePlayPause = onMiniTogglePlayPause,
